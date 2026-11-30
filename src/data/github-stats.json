@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "repos": {
     "rockpod": {
-      "stars": 276,
+      "stars": 277,
       "updated": "2026-08-01",
       "version": "5.5"
     },
@@ -15,7 +15,7 @@
       "updated": "2026-10-28"
     },
     "podbox": {
-      "stars": 81,
+      "stars": 82,
       "updated": "2026-11-28"
     },
     "rodbox": {
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 551,
+      "stars": 553,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -42,7 +42,7 @@
       "version": "2.3.4"
     },
     "rockwheel": {
-      "stars": 74,
+      "stars": 76,
       "updated": "2026-11-28",
       "version": "2.1.1"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 120,
+      "stars": 122,
       "updated": "2026-11-24",
       "version": "0.4.0"
     }
