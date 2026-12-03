@@ -273,9 +273,9 @@ export default {
       wayBack: "Copy your backed-up `.rockbox` folder back, or reinstall Rockbox the usual way. An official Rockbox update also removes Spun.",
       files: [
         { label: "iPod Classic 6G / 7G", file: "spun-v2.0-ipod6g.zip", device: "ipod-classic" },
-        { label: "iPod Classic 6G / 7G (Full)", file: "spun-v2.0-ipod6g-full.zip", device: "ipod-classic" },
         { label: "iPod Video 5G / 5.5G", file: "spun-v2.0-ipodvideo.zip", device: "ipod-video" },
-        { label: "iPod Video 5G / 5.5G (Full)", file: "spun-v2.0-ipodvideo-full.zip", device: "ipod-video" }
+        { label: "Full build, iPod Classic (untested)", file: "spun-v2.0-ipod6g-full.zip" },
+        { label: "Full build, iPod Video", file: "spun-v2.0-ipodvideo-full.zip" }
       ],
       links: [
         { label: "Download", url: "https://github.com/majorsiebe/Stats_for_iPod/releases/latest", icon: "download" },
