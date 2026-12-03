@@ -51,11 +51,12 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-11-25",
+  updatedOn: "2026-12-03",
 
   latest: {
-    date: "2026-11-25",
+    date: "2026-12-03",
     lines: [
+      { label: "Added firmware", ids: ["spun"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -229,6 +230,59 @@ export default {
       links: [
         { label: "Download", url: "https://github.com/Ricolinos/ipod-custom-os", icon: "download" },
         { label: "Source", url: "https://github.com/Ricolinos/ipod-custom-os", icon: "source" }
+      ]
+    },
+
+    {
+      id: "spun",
+      menu: ["Spun", "Top Artists", "Achievements", "Settings"],
+      name: "Spun",
+      maker: "Siebe Majoor (majorsiebe)",
+      categories: ["players", "games"],
+      status: "stable",
+      version: "v2.0",
+      updated: "2026-12-02",
+      github: "majorsiebe/Stats_for_iPod",
+      stars: null,
+      license: "GPL-2.0",
+      basedOn: "rockbox",
+      blurb: "Spotify Wrapped that lives on your iPod: a Rockbox plugin that reads your listening log and turns it into cards with your top artists, songs and albums, listening time, a year heatmap and 345 achievements.",
+      more: [
+        "Spun reads Rockbox’s own `playback.log` and shows it on the iPod, so you don’t need a computer to see your stats. It turns logging on for you on a fresh install. It ships as a patched Rockbox build rather than a standalone `.rock` file, so it replaces your Rockbox binary and an official Rockbox update will remove it until you reinstall.",
+        "Each release has a “Conservative” and a “Full” build. Conservative keeps Rockbox’s plugin memory limit and handles about 20,000 played tracks on a Classic or 4,500 on a Video. Full raises the limit to around 60,000 but leaves less music buffer and can break other plugins. Its maker advises against Full on a 30 GB iPod Video, and says the Full build for the Classic hasn’t been tested. On the Video, the new Bold and Poster themes come only with the Full build.",
+        "Its maker says it works best on flash-modded iPods, since it can keep waking a hard drive, and that the code was written with Claude. Set the iPod’s clock first and shut down properly by holding Play/Pause, or the last plays can be lost."
+      ],
+      features: [
+        "Top artists, songs and albums, with album art",
+        "Listening clock, skip report and a year heatmap",
+        "Week-by-week year overview and Year vs Year",
+        "16 listening types and 345 achievements",
+        "Classic, Bold and Poster themes",
+        "Saves cards as images, and a Favourites playlist of your top 100"
+      ],
+      devices: ["ipod-classic", "ipod-video"],
+      partial: [],
+      requires: "Rockbox already on the iPod, with its clock set",
+      install: [
+        "Read the project’s “Choosing a Build” section and pick Conservative or Full.",
+        "Back up your `.rockbox` folder. The zip replaces the Rockbox binary, including any other custom build.",
+        "Download the zip for your iPod from the latest release.",
+        "Extract it to the root of the iPod and replace existing files when asked.",
+        "Eject and reboot. Spun is in the main menu, and logging is turned on automatically."
+      ],
+      wayBack: "Copy your backed-up `.rockbox` folder back, or reinstall Rockbox the usual way. An official Rockbox update also removes Spun.",
+      files: [
+        { label: "iPod Classic 6G / 7G", file: "spun-v2.0-ipod6g.zip", device: "ipod-classic" },
+        { label: "iPod Classic 6G / 7G (Full)", file: "spun-v2.0-ipod6g-full.zip", device: "ipod-classic" },
+        { label: "iPod Video 5G / 5.5G", file: "spun-v2.0-ipodvideo.zip", device: "ipod-video" },
+        { label: "iPod Video 5G / 5.5G (Full)", file: "spun-v2.0-ipodvideo-full.zip", device: "ipod-video" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/majorsiebe/Stats_for_iPod/releases/latest", icon: "download" },
+        { label: "Choosing a build", url: "https://github.com/majorsiebe/Stats_for_iPod#choosing-a-build", icon: "docs" },
+        { label: "Achievements list", url: "https://github.com/majorsiebe/Stats_for_iPod/blob/main/ACHIEVEMENTS.md", icon: "docs" },
+        { label: "All releases", url: "https://github.com/majorsiebe/Stats_for_iPod/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/majorsiebe/Stats_for_iPod", icon: "source" }
       ]
     },
 
