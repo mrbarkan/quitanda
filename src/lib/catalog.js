@@ -58,6 +58,17 @@ export const families = Object.entries(FAMILIES)
   .filter(([id]) => firmwares.some((f) => f.family === id))
   .map(([id, v]) => ({ id, ...v }));
 export const deviceById = Object.fromEntries(devices.map((d) => [d.id, d]));
+
+// The house special: one listing in the spotlight on the home page. It shows
+// from `since` to `until`; the nightly build takes it down after that.
+export const special = (() => {
+  const pick = raw.special;
+  const item = pick && items.find((x) => x.id === pick.id);
+  const today = new Date().toISOString().slice(0, 10);
+  if (!item || (pick.since && pick.since > today) || (pick.until && pick.until < today)) return null;
+  const chosen = (pick.shots || []).map((src) => item.screenshots.find((s) => s.src === src)).filter(Boolean);
+  return { ...pick, item, shots: (chosen.length ? chosen : item.screenshots).slice(0, 2) };
+})();
 export const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
 // Version changes the nightly job saw in the last two weeks, newest first.

@@ -70,6 +70,9 @@ function apply() {
       ? "These are developer tools, not players. No player firmware runs on this model yet."
       : "Everything on this page now shows what fits. Your choice is remembered next time.";
   $("empty").hidden = shown > 0;
+  // The house special steps aside for an iPod it doesn't run on.
+  const pick = $("special");
+  if (pick) pick.hidden = !!tile && !pick.dataset.fits.split(" ").includes(state.device);
   // "See what's new" follows the chosen iPod to its own list and feed.
   const follow = $("follow-link");
   follow.href = tile ? `${follow.dataset.base}?ipod=${state.device}` : follow.dataset.base;
