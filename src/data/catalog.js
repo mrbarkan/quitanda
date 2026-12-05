@@ -51,12 +51,12 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-12-03",
+  updatedOn: "2026-12-05",
 
   latest: {
-    date: "2026-12-03",
+    date: "2026-12-05",
     lines: [
-      { label: "Added firmware", ids: ["spun"] },
+      { label: "Added firmware", ids: ["spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -559,6 +559,57 @@ export default {
         { label: "FAQ", url: "https://repriseos.com/faq/", icon: "docs" },
         { label: "Installer source", url: "https://github.com/lgreitis/repriseos-installer", icon: "source" },
         { label: "Firmware source", url: "https://github.com/lgreitis/osos-lab", icon: "source" }
+      ]
+    },
+
+    {
+      id: "revisionos",
+      menu: ["Music", "Lyrics", "Extensions", "Games"],
+      name: "RevisionOS",
+      maker: "0xAu (aurelian-th)",
+      family: "stock",
+      basedOn: "repriseos",
+      categories: ["players", "audio", "interfaces", "games"],
+      status: "beta",
+      version: "1.76.0",
+      updated: null,
+      github: "aurelian-th/ipod-things",
+      stars: 4,
+      license: "GPL-3.0",
+      blurb: "A modular build of Apple\u2019s iPod Classic 2.0.5 firmware with add-on extensions: native FLAC up to 24-bit/192 kHz, synced lyrics, dark mode and themes, drag-and-drop music sync without iTunes, wired car audio and a few native games.",
+      more: [
+        "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS, and uses their `/Revola/` folder layout for now.",
+        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (iAP1 and iAP2 over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
+        "It only works on iPods formatted for Windows (FAT32), not Mac-formatted ones. On a 6th gen (80 GB or thick 160 GB) the remote and headset microphone still don\u2019t work, because that board lacks the chip for them. The repository doesn\u2019t include Apple\u2019s firmware: you supply your own `iPod_38.2.0.5.ipsw`. Most extensions are marked beta."
+      ],
+      features: [
+        "Native FLAC up to 24-bit/192 kHz",
+        "Synced and embedded lyrics",
+        "Dark mode, accent colours and themes",
+        "Drag-and-drop music sync without iTunes",
+        "Wired USB car audio (iAP1/iAP2)",
+        "Boots Apple\u2019s firmware or Rockbox too"
+      ],
+      devices: ["ipod-classic"],
+      partial: [],
+      requires: "An iPod Classic 6G, 6.5G or 7G formatted for Windows (FAT32), a direct USB cable, and your own copy of `iPod_38.2.0.5.ipsw`",
+      install: [
+        "Back up your music and iPod data.",
+        "Open Revision Manager on your Mac, Windows or Linux computer and choose your `iPod_38.2.0.5.ipsw`.",
+        "Pick the extensions, games and apps to bundle, or start with the recommended set.",
+        "Put the iPod in DFU mode (Hold off, then hold Menu and Select for about 12 seconds until the screen goes black) and follow the app\u2019s steps. It backs up the iPod\u2019s NOR flash first.",
+        "Eject, restart, and turn features on under Settings > Extensions. Coming from RepriseOS or RevolaOS, use Revision Manager\u2019s Migrate instead."
+      ],
+      wayBack: "Apple\u2019s firmware stays on the iPod: hold Menu at power-on to start it, Previous to start RevisionOS with every extension off, or Play/Pause for Rockbox if it\u2019s installed. A crashing extension is turned off on the next start, and you can delete its `.rvx` file from `/Revola/Extensions/`.",
+      files: [
+        { label: "iPod Classic 6G, 6.5G and 7G", file: "iPod_38.2.0.5.ipsw", device: "ipod-classic" }
+      ],
+      links: [
+        { label: "Install guide", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/install.md", icon: "install" },
+        { label: "Extensions", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/extensions.md", icon: "docs" },
+        { label: "Recovery and boot keys", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/recovery.md", icon: "docs" },
+        { label: "Releases", url: "https://github.com/aurelian-th/ipod-things/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/aurelian-th/ipod-things", icon: "source" }
       ]
     },
 
