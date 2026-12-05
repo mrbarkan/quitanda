@@ -31,6 +31,10 @@ export const COPY = {
     pickerHelp: "Not sure? Check the number on the back",
     pickerAll: "Show every iPod",
 
+    // The spotlight under the iPod picker. Which listing it shows, and what
+    // it says about it, is the `special` block at the top of catalog.js.
+    special: { stickerTop: "House", stickerMain: "Special", kicker: "House special", picked: "Picked on", button: "See" },
+
     // The little screen that lists what came in lately.
     freshTitle: "Fresh in",
     freshThemes: "The themes shelf is open",

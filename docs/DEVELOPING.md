@@ -46,6 +46,16 @@ Projects with no release yet go in `watchlist`. Move one into `firmwares` once i
 
 Status is one of `stable`, `beta`, `experimental` or `archived`. The site shows it as Ripe, Ripening, Unripe or Preserved, with the plain word beside it. Go by the best release people can get: a project with a stable release is `stable` even when it also has a beta channel, and `beta` is for projects whose only builds so far are betas or pre-releases.
 
+## The house special
+
+One listing can sit in the spotlight on the home page, in a pink "House special" panel under the iPod picker. It is the `special` block at the top of `src/data/catalog.js`: the listing's `id`, a headline, a sentence or two, up to four short points, and optionally which of the listing's screenshots to show and a link to the maker's own notes.
+
+- To feature something else, change `id` and the words. To show nothing, delete the block.
+- `until` is the last day it shows. After that the nightly build takes it down, so an old pick never lingers.
+- The panel steps aside when a visitor picks an iPod the listing doesn't run on, and during a search.
+- The featured listing's card on the shelf wears a small "House special" tag.
+- The label, the sticker's words and the button are in `src/data/copy.js` under `home.special`.
+
 ## Change the shop's wording
 
 The words the shop says in its own voice (the home page headline, the footer line, the sign-in box, the "page not found" page) live in one file, `src/data/copy.js`. Open it on GitHub, press the pencil, change the text between the quotes and commit. The site rebuilds itself. Listings are separate and live in `src/data/catalog.js`.

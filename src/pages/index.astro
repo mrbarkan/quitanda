@@ -8,7 +8,7 @@ import { COPY } from "../data/copy.js";
 import { releaseName } from "../lib/releases.js";
 import {
   firmwares, apps, mods, devices, categories, families, watchlist, latest, recentChanges, updatedOn,
-  byId, flavorLabel, fmtDate, isNumbered, plain, href, STATUS,
+  byId, flavorLabel, fmtDate, isNumbered, plain, href, STATUS, special, deviceById,
 } from "../lib/catalog.js";
 
 const C = COPY.home;
@@ -81,6 +81,35 @@ const searchable = [
           </div>
         </div>
       </section>
+
+      {special && (
+        <section class="special" id="special" aria-labelledby="special-title" data-fits={[...special.item.devices, ...(special.item.partial || [])].join(" ")}>
+          <span class="special-sticker"><Badge shape="burst" tone="tomato" top={C.special.stickerTop} main={C.special.stickerMain} script /></span>
+          <div class="special-say">
+            <p class="special-kicker">{C.special.kicker} · {C.special.picked} {fmtDate(special.since)}</p>
+            <h2 id="special-title">{special.headline}</h2>
+            <p class="special-text">{special.text}</p>
+            {(special.points || []).length > 0 && <ul class="special-points">{special.points.slice(0, 4).map((point) => <li>{point}</li>)}</ul>}
+            <p class="special-fits">
+              <span>Runs on</span>
+              {special.item.devices.map((d) => <span class="chip">{deviceById[d]?.short}</span>)}
+            </p>
+            <div class="special-actions">
+              <a class="btn btn-lg" href={href(special.item.path)}>{C.special.button} {special.item.name} <span aria-hidden="true">→</span></a>
+              {special.source && <a class="special-source" href={special.source.url} target="_blank" rel="noopener">{special.source.label} <span aria-hidden="true">↗</span></a>}
+            </div>
+          </div>
+          {special.shots.length > 0 && (
+            <div class="special-art">
+              {special.shots.map((shot) => (
+                <a class="special-screen" href={href(special.item.path)} tabindex="-1" aria-hidden="true">
+                  <img class={shot.pixel ? "is-pixel" : ""} src={href("/" + shot.src)} alt="" width={shot.w} height={shot.h} style={`aspect-ratio: ${shot.w} / ${shot.h}`} loading="lazy" />
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <section class="section" id="shop">
         <div class="result-head">

@@ -47,11 +47,41 @@
  *   links        the first is the main button; the rest go in its menu.
  *                icon: "download" | "install" | "source" | "docs" | "release" | "info"
  *
+ * THE HOUSE SPECIAL
+ *   `special` puts one listing in the spotlight on the home page, under the
+ *   iPod picker. Change `id` and the words to feature something else, or
+ *   delete the block to show nothing.
+ *     id        the listing to feature (firmware or app)
+ *     since     the day it went up (YYYY-MM-DD); shown as "Picked on"
+ *     until     optional last day. After it the section hides itself, so an
+ *               old pick never lingers
+ *     headline  what's new, in a few words
+ *     text      one or two sentences
+ *     points    up to four short lines
+ *     shots     optional: which of the listing's screenshots to show (their
+ *               `src` in screenshots.json). Without it, the first two
+ *     source    optional link to the maker's own notes: { label, url }
+ *
  * The starter entries were compiled from each project's public pages in
  * November 2026. Check versions and dates before you launch.
  */
 export default {
   updatedOn: "2026-12-05",
+
+  special: {
+    id: "podbox",
+    since: "2026-12-04",
+    until: "2027-01-04",
+    headline: "PodBox now runs on the iPod 4G",
+    text: "The Rockbox rework that puts album covers beside every list has reached the 2004 iPod and its greyscale screen. Until now it was for the Classic and Video only.",
+    points: [
+      "Redrawn for the 4G\u2019s 160 \u00d7 128 screen, in four greys",
+      "Two themes made for it come in the zip",
+      "Covers in grey, with three dithering styles"
+    ],
+    shots: ["screenshots/podbox/4g-1.png", "screenshots/podbox/4g-4.png"],
+    source: { label: "The release, at the source", url: "https://github.com/anthonyfletcher/podbox/releases/tag/latest" }
+  },
 
   latest: {
     date: "2026-12-05",
@@ -331,39 +361,42 @@ export default {
       stars: 67,
       license: "GPL-2.0",
       basedOn: "rockpod",
-      blurb: "Rockbox reworked for the Classic and Video, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
+      blurb: "Rockbox reworked for the Classic and Video, and now the greyscale iPod 4G, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
       more: [
         "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from analyzed audio, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
-        "Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. Themes are rebuilt for each release, so update them along with PodBox."
+        "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo isn\u2019t supported yet; its maker says it\u2019s coming.",
+        "It has no Rockbox plugins: the viewers are built in and the games are its own. Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. The bundled themes are updated with each release."
       ],
       features: [
         "Art beside every list, plus an Artist Portraits carousel",
         "Colors from the playing track, with the Scrim theme",
+        "On the iPod 4G: four greys, with two themes made for its screen",
         "Audiobook and podcast resume",
         "Playback Report with stats and badges",
         "Playlist Engine from analyzed audio",
         "Arcade of click-wheel games",
         "Dock, USB DAC and iAP2 car support"
       ],
-      devices: ["ipod-classic", "ipod-video"],
+      devices: ["ipod-classic", "ipod-video", "ipod-4g"],
       partial: [],
       requires: "Rockbox bootloader, for a first install",
       install: [
         "If the iPod has never run Rockbox, install the Rockbox bootloader first.",
         "Download the zip for your model from the latest release.",
         "Unzip it to the root of the iPod so `.rockbox` sits beside your music.",
-        "Optional: install the PodBox bootloader. It boots PodBox even with Hold on, and holding Menu at startup boots Apple\u2019s firmware.",
+        "Optional, on the Classic and Video: install the PodBox bootloader. It boots PodBox even with Hold on, and holding Menu at startup boots Apple\u2019s firmware.",
         "On first run PodBox builds its database and art cache. To update, unzip the new release over the old one."
       ],
       files: [
         { label: "iPod Classic 6G / 7G", file: "rockbox-ipod6g.zip", device: "ipod-classic" },
         { label: "iPod Video 5G / 5.5G", file: "rockbox-ipodvideo-5g.zip", device: "ipod-video" },
-        { label: "PodBox bootloader", file: "podbox-bootloader.zip" },
-        { label: "Every theme", file: "all-themes.zip" }
+        { label: "iPod 4th gen (greyscale)", file: "rockbox-ipod4g.zip", device: "ipod-4g" },
+        { label: "PodBox bootloader (Classic and Video)", file: "podbox-bootloader.zip" }
       ],
       links: [
         { label: "Download", url: "https://github.com/anthonyfletcher/podbox/releases/latest", icon: "download" },
         { label: "Bootloader", url: "https://github.com/anthonyfletcher/podbox/releases/tag/Bootloader", icon: "install" },
+        { label: "More themes", url: "https://github.com/anthonyfletcher/podbox-themes", icon: "release" },
         { label: "Arcade IDE", url: "https://anthonyfletcher.github.io/podbox/ide/", icon: "info" },
         { label: "Source", url: "https://github.com/anthonyfletcher/podbox", icon: "source" }
       ]
