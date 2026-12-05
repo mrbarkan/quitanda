@@ -51,11 +51,12 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-11-25",
+  updatedOn: "2026-12-05",
 
   latest: {
-    date: "2026-11-25",
+    date: "2026-12-05",
     lines: [
+      { label: "Added firmware", ids: ["pixo-plus"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -505,6 +506,59 @@ export default {
         { label: "FAQ", url: "https://repriseos.com/faq/", icon: "docs" },
         { label: "Installer source", url: "https://github.com/lgreitis/repriseos-installer", icon: "source" },
         { label: "Firmware source", url: "https://github.com/lgreitis/osos-lab", icon: "source" }
+      ]
+    },
+
+    {
+      id: "pixo-plus",
+      menu: ["Music", "Podcasts", "Audiobooks", "Playing Queue"],
+      name: "Pixo OS 1.4.1 Plus",
+      maker: "Rosselman",
+      family: "stock",
+      categories: ["players", "audio"],
+      status: "beta",
+      version: "1.0.0",
+      updated: "2026-12-04",
+      github: "Rosselman/ipod-mini-pixo-plus",
+      stars: null,
+      license: "MIT",
+      blurb: "Apple\u2019s last iPod mini firmware with 38 additions patched in: gapless playback, Play Next and a live queue, shelves for podcasts and audiobooks, and a battery percentage. For the 2nd-gen mini only.",
+      more: [
+        "Pixo OS 1.4.1 Plus starts from Apple\u2019s own 1.4.1 firmware, so the menus and syncing with Finder or iTunes stay as they were. Nothing from Apple is in the download: you patch your own copy of the firmware, in a web page that runs on your computer, a small app or a Python script. It works on minis formatted for Mac or Windows, and on ones refitted with CompactFlash, SD or iFlash storage. It builds on sd-zhang\u2019s ipod-enhanced project.",
+        "It\u2019s for the 2nd-generation mini (2005) and doesn\u2019t run on the 1st. Both carry the model number A1051; the 2nd gen has its capacity engraved on the back and click-wheel labels in the color of its case.",
+        "1.0.0, from 4 December 2026, is the first public release. Its maker says every feature was checked on real hardware, and that the patched Apple file was confirmed on a mini. The separate \u201cFlash my iPod\u201d app has only been tried against a simulated iPod so far. The patcher apps aren\u2019t code-signed, so macOS and Windows may warn you before opening them."
+      ],
+      features: [
+        "Gapless playback for AAC, MP3 and Apple Lossless",
+        "Play Next, Play Last and a live Playing Queue",
+        "Podcasts and audiobooks on their own shelves, with chapters",
+        "Bass, treble, balance and a volume limit done in hardware",
+        "Battery percentage in the header",
+        "End-of-track sleep timer and a Pomodoro timer",
+        "Menus in Spanish as well as English"
+      ],
+      devices: [],
+      partial: ["ipod-mini"],
+      devicesNote: "Only the 2nd-generation mini (2005). It doesn\u2019t run on the 1st generation.",
+      requires: "An iPod mini 2nd gen, Apple\u2019s `iPod_7.1.4.1.ipsw` file, and iTunes or Finder to install it",
+      install: [
+        "Back up your music, and charge the iPod to at least half.",
+        "Download Apple\u2019s original `iPod_7.1.4.1.ipsw`. The project\u2019s README links to it on Apple\u2019s own servers.",
+        "Patch that file with the project\u2019s browser patcher, which runs on your own computer, or with its one-click app.",
+        "Connect the iPod and open iTunes, or Finder on a Mac. Hold Option (Mac) or Shift (Windows), click Update to keep your music, and choose the patched file.",
+        "Check that Settings \u203a About says `1.4.1 Plus`."
+      ],
+      wayBack: "Keep Apple\u2019s original `iPod_7.1.4.1.ipsw`. To go back, hold Option or Shift in iTunes or Finder, click Update or Restore, and choose it. Restore erases the iPod.",
+      files: [
+        { label: "The patch", file: "pixo141plus-v1.0.0.ipepatch" },
+        { label: "Apple\u2019s firmware, which you patch", file: "iPod_7.1.4.1.ipsw" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/releases/latest", icon: "download" },
+        { label: "Browser patcher", url: "https://rosselman.github.io/ipod-mini-pixo-plus/web/", icon: "install" },
+        { label: "User manual", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/blob/main/docs/USER_MANUAL.md", icon: "docs" },
+        { label: "Manual en espa\u00f1ol", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/blob/main/docs/MANUAL_DE_USUARIO.md", icon: "docs" },
+        { label: "Source", url: "https://github.com/Rosselman/ipod-mini-pixo-plus", icon: "source" }
       ]
     },
 

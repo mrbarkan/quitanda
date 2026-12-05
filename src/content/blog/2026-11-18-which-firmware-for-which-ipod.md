@@ -32,6 +32,8 @@ Two newer projects for the iPod Video install their own way instead of over Rock
 
 [Rockbox](/firmware/rockbox/) is the one to install. It supports all of these, and it's stable. On the iPod Photo, [RockWheel](/firmware/rockwheel/) is a newer option in beta.
 
+If you'd rather keep Apple's own software on a 2nd-gen mini, [Pixo OS 1.4.1 Plus](/firmware/pixo-plus/) patches it with gapless playback, Play Next and more. It's new, and for that one model.
+
 [iPodLinux](/firmware/ipodlinux/) also ran on several of them, but it's no longer developed. It's listed for collectors.
 
 ## iPod nano 3rd, 4th and 5th gen
