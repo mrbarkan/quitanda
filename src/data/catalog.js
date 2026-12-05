@@ -47,16 +47,46 @@
  *   links        the first is the main button; the rest go in its menu.
  *                icon: "download" | "install" | "source" | "docs" | "release" | "info"
  *
+ * THE HOUSE SPECIAL
+ *   `special` puts one listing in the spotlight on the home page, under the
+ *   iPod picker. Change `id` and the words to feature something else, or
+ *   delete the block to show nothing.
+ *     id        the listing to feature (firmware or app)
+ *     since     the day it went up (YYYY-MM-DD); shown as "Picked on"
+ *     until     optional last day. After it the section hides itself, so an
+ *               old pick never lingers
+ *     headline  what's new, in a few words
+ *     text      one or two sentences
+ *     points    up to four short lines
+ *     shots     optional: which of the listing's screenshots to show (their
+ *               `src` in screenshots.json). Without it, the first two
+ *     source    optional link to the maker's own notes: { label, url }
+ *
  * The starter entries were compiled from each project's public pages in
  * November 2026. Check versions and dates before you launch.
  */
 export default {
   updatedOn: "2026-12-05",
 
+  special: {
+    id: "podbox",
+    since: "2026-12-04",
+    until: "2027-01-04",
+    headline: "PodBox now runs on the iPod 4G",
+    text: "The Rockbox rework that puts album covers beside every list has reached the 2004 iPod and its greyscale screen. Until now it was for the Classic and Video only.",
+    points: [
+      "Redrawn for the 4G\u2019s 160 \u00d7 128 screen, in four greys",
+      "Two themes made for it come in the zip",
+      "Covers in grey, with three dithering styles"
+    ],
+    shots: ["screenshots/podbox/4g-1.png", "screenshots/podbox/4g-4.png"],
+    source: { label: "The release, at the source", url: "https://github.com/anthonyfletcher/podbox/releases/tag/latest" }
+  },
+
   latest: {
     date: "2026-12-05",
     lines: [
-      { label: "Added firmware", ids: ["pixo-plus"] },
+      { label: "Added firmware", ids: ["pixo-plus", "spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -234,6 +264,59 @@ export default {
     },
 
     {
+      id: "spun",
+      menu: ["Spun", "Top Artists", "Achievements", "Settings"],
+      name: "Spun",
+      maker: "Siebe Majoor (majorsiebe)",
+      categories: ["players", "games"],
+      status: "stable",
+      version: "v2.0",
+      updated: "2026-12-02",
+      github: "majorsiebe/Stats_for_iPod",
+      stars: null,
+      license: "GPL-2.0",
+      basedOn: "rockbox",
+      blurb: "Spotify Wrapped that lives on your iPod: a Rockbox plugin that reads your listening log and turns it into cards with your top artists, songs and albums, listening time, a year heatmap and 345 achievements.",
+      more: [
+        "Spun reads Rockbox’s own `playback.log` and shows it on the iPod, so you don’t need a computer to see your stats. It turns logging on for you on a fresh install. It ships as a patched Rockbox build rather than a standalone `.rock` file, so it replaces your Rockbox binary and an official Rockbox update will remove it until you reinstall.",
+        "Each release has a “Conservative” and a “Full” build. Conservative keeps Rockbox’s plugin memory limit and handles about 20,000 played tracks on a Classic or 4,500 on a Video. Full raises the limit to around 60,000 but leaves less music buffer and can break other plugins. Its maker advises against Full on a 30 GB iPod Video, and says the Full build for the Classic hasn’t been tested. On the Video, the new Bold and Poster themes come only with the Full build.",
+        "Its maker says it works best on flash-modded iPods, since it can keep waking a hard drive, and that the code was written with Claude. Set the iPod’s clock first and shut down properly by holding Play/Pause, or the last plays can be lost."
+      ],
+      features: [
+        "Top artists, songs and albums, with album art",
+        "Listening clock, skip report and a year heatmap",
+        "Week-by-week year overview and Year vs Year",
+        "16 listening types and 345 achievements",
+        "Classic, Bold and Poster themes",
+        "Saves cards as images, and a Favourites playlist of your top 100"
+      ],
+      devices: ["ipod-classic", "ipod-video"],
+      partial: [],
+      requires: "Rockbox already on the iPod, with its clock set",
+      install: [
+        "Read the project’s “Choosing a Build” section and pick Conservative or Full.",
+        "Back up your `.rockbox` folder. The zip replaces the Rockbox binary, including any other custom build.",
+        "Download the zip for your iPod from the latest release.",
+        "Extract it to the root of the iPod and replace existing files when asked.",
+        "Eject and reboot. Spun is in the main menu, and logging is turned on automatically."
+      ],
+      wayBack: "Copy your backed-up `.rockbox` folder back, or reinstall Rockbox the usual way. An official Rockbox update also removes Spun.",
+      files: [
+        { label: "iPod Classic 6G / 7G", file: "spun-v2.0-ipod6g.zip", device: "ipod-classic" },
+        { label: "iPod Video 5G / 5.5G", file: "spun-v2.0-ipodvideo.zip", device: "ipod-video" },
+        { label: "Full build, iPod Classic (untested)", file: "spun-v2.0-ipod6g-full.zip" },
+        { label: "Full build, iPod Video", file: "spun-v2.0-ipodvideo-full.zip" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/majorsiebe/Stats_for_iPod/releases/latest", icon: "download" },
+        { label: "Choosing a build", url: "https://github.com/majorsiebe/Stats_for_iPod#choosing-a-build", icon: "docs" },
+        { label: "Achievements list", url: "https://github.com/majorsiebe/Stats_for_iPod/blob/main/ACHIEVEMENTS.md", icon: "docs" },
+        { label: "All releases", url: "https://github.com/majorsiebe/Stats_for_iPod/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/majorsiebe/Stats_for_iPod", icon: "source" }
+      ]
+    },
+
+    {
       id: "rpod",
       name: "RPod",
       maker: "remigius-labs",
@@ -278,39 +361,42 @@ export default {
       stars: 67,
       license: "GPL-2.0",
       basedOn: "rockpod",
-      blurb: "Rockbox reworked for the Classic and Video, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
+      blurb: "Rockbox reworked for the Classic and Video, and now the greyscale iPod 4G, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
       more: [
         "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from analyzed audio, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
-        "Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. Themes are rebuilt for each release, so update them along with PodBox."
+        "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo isn\u2019t supported yet; its maker says it\u2019s coming.",
+        "It has no Rockbox plugins: the viewers are built in and the games are its own. Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. The bundled themes are updated with each release."
       ],
       features: [
         "Art beside every list, plus an Artist Portraits carousel",
         "Colors from the playing track, with the Scrim theme",
+        "On the iPod 4G: four greys, with two themes made for its screen",
         "Audiobook and podcast resume",
         "Playback Report with stats and badges",
         "Playlist Engine from analyzed audio",
         "Arcade of click-wheel games",
         "Dock, USB DAC and iAP2 car support"
       ],
-      devices: ["ipod-classic", "ipod-video"],
+      devices: ["ipod-classic", "ipod-video", "ipod-4g"],
       partial: [],
       requires: "Rockbox bootloader, for a first install",
       install: [
         "If the iPod has never run Rockbox, install the Rockbox bootloader first.",
         "Download the zip for your model from the latest release.",
         "Unzip it to the root of the iPod so `.rockbox` sits beside your music.",
-        "Optional: install the PodBox bootloader. It boots PodBox even with Hold on, and holding Menu at startup boots Apple\u2019s firmware.",
+        "Optional, on the Classic and Video: install the PodBox bootloader. It boots PodBox even with Hold on, and holding Menu at startup boots Apple\u2019s firmware.",
         "On first run PodBox builds its database and art cache. To update, unzip the new release over the old one."
       ],
       files: [
         { label: "iPod Classic 6G / 7G", file: "rockbox-ipod6g.zip", device: "ipod-classic" },
         { label: "iPod Video 5G / 5.5G", file: "rockbox-ipodvideo-5g.zip", device: "ipod-video" },
-        { label: "PodBox bootloader", file: "podbox-bootloader.zip" },
-        { label: "Every theme", file: "all-themes.zip" }
+        { label: "iPod 4th gen (greyscale)", file: "rockbox-ipod4g.zip", device: "ipod-4g" },
+        { label: "PodBox bootloader (Classic and Video)", file: "podbox-bootloader.zip" }
       ],
       links: [
         { label: "Download", url: "https://github.com/anthonyfletcher/podbox/releases/latest", icon: "download" },
         { label: "Bootloader", url: "https://github.com/anthonyfletcher/podbox/releases/tag/Bootloader", icon: "install" },
+        { label: "More themes", url: "https://github.com/anthonyfletcher/podbox-themes", icon: "release" },
         { label: "Arcade IDE", url: "https://anthonyfletcher.github.io/podbox/ide/", icon: "info" },
         { label: "Source", url: "https://github.com/anthonyfletcher/podbox", icon: "source" }
       ]
@@ -559,6 +645,57 @@ export default {
         { label: "User manual", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/blob/main/docs/USER_MANUAL.md", icon: "docs" },
         { label: "Manual en espa\u00f1ol", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/blob/main/docs/MANUAL_DE_USUARIO.md", icon: "docs" },
         { label: "Source", url: "https://github.com/Rosselman/ipod-mini-pixo-plus", icon: "source" }
+      ]
+    },
+
+    {
+      id: "revisionos",
+      menu: ["Music", "Lyrics", "Extensions", "Games"],
+      name: "RevisionOS",
+      maker: "0xAu (aurelian-th)",
+      family: "stock",
+      basedOn: "repriseos",
+      categories: ["players", "audio", "interfaces", "games"],
+      status: "beta",
+      version: "1.76.0",
+      updated: null,
+      github: "aurelian-th/ipod-things",
+      stars: 4,
+      license: "GPL-3.0",
+      blurb: "A modular build of Apple\u2019s iPod Classic 2.0.5 firmware with add-on extensions: native FLAC up to 24-bit/192 kHz, synced lyrics, dark mode and themes, drag-and-drop music sync without iTunes, wired car audio and a few native games.",
+      more: [
+        "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS, and uses their `/Revola/` folder layout for now.",
+        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (iAP1 and iAP2 over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
+        "It only works on iPods formatted for Windows (FAT32), not Mac-formatted ones. On a 6th gen (80 GB or thick 160 GB) the remote and headset microphone still don\u2019t work, because that board lacks the chip for them. The repository doesn\u2019t include Apple\u2019s firmware: you supply your own `iPod_38.2.0.5.ipsw`. Most extensions are marked beta."
+      ],
+      features: [
+        "Native FLAC up to 24-bit/192 kHz",
+        "Synced and embedded lyrics",
+        "Dark mode, accent colours and themes",
+        "Drag-and-drop music sync without iTunes",
+        "Wired USB car audio (iAP1/iAP2)",
+        "Boots Apple\u2019s firmware or Rockbox too"
+      ],
+      devices: ["ipod-classic"],
+      partial: [],
+      requires: "An iPod Classic 6G, 6.5G or 7G formatted for Windows (FAT32), a direct USB cable, and your own copy of `iPod_38.2.0.5.ipsw`",
+      install: [
+        "Back up your music and iPod data.",
+        "Open Revision Manager on your Mac, Windows or Linux computer and choose your `iPod_38.2.0.5.ipsw`.",
+        "Pick the extensions, games and apps to bundle, or start with the recommended set.",
+        "Put the iPod in DFU mode (Hold off, then hold Menu and Select for about 12 seconds until the screen goes black) and follow the app\u2019s steps. It backs up the iPod\u2019s NOR flash first.",
+        "Eject, restart, and turn features on under Settings > Extensions. Coming from RepriseOS or RevolaOS, use Revision Manager\u2019s Migrate instead."
+      ],
+      wayBack: "Apple\u2019s firmware stays on the iPod: hold Menu at power-on to start it, Previous to start RevisionOS with every extension off, or Play/Pause for Rockbox if it\u2019s installed. A crashing extension is turned off on the next start, and you can delete its `.rvx` file from `/Revola/Extensions/`.",
+      files: [
+        { label: "iPod Classic 6G, 6.5G and 7G", file: "iPod_38.2.0.5.ipsw", device: "ipod-classic" }
+      ],
+      links: [
+        { label: "Install guide", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/install.md", icon: "install" },
+        { label: "Extensions", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/extensions.md", icon: "docs" },
+        { label: "Recovery and boot keys", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/recovery.md", icon: "docs" },
+        { label: "Releases", url: "https://github.com/aurelian-th/ipod-things/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/aurelian-th/ipod-things", icon: "source" }
       ]
     },
 

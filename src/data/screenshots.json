@@ -85,6 +85,34 @@
       "w": 660,
       "h": 240,
       "pixel": false
+    },
+    {
+      "src": "screenshots/podbox/4g-1.png",
+      "alt": "Main menu on the iPod 4G, in four greys",
+      "w": 160,
+      "h": 128,
+      "pixel": true
+    },
+    {
+      "src": "screenshots/podbox/4g-2.png",
+      "alt": "An album on the iPod 4G",
+      "w": 160,
+      "h": 128,
+      "pixel": true
+    },
+    {
+      "src": "screenshots/podbox/4g-3.png",
+      "alt": "Album Covers on the iPod 4G",
+      "w": 160,
+      "h": 128,
+      "pixel": true
+    },
+    {
+      "src": "screenshots/podbox/4g-4.png",
+      "alt": "Now Playing on the iPod 4G",
+      "w": 160,
+      "h": 128,
+      "pixel": true
     }
   ],
   "iopenpod": [
