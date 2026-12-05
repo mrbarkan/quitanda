@@ -66,7 +66,7 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-12-04",
+  updatedOn: "2026-12-05",
 
   special: {
     id: "podbox",
@@ -84,8 +84,9 @@ export default {
   },
 
   latest: {
-    date: "2026-11-25",
+    date: "2026-12-05",
     lines: [
+      { label: "Added firmware", ids: ["spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -259,6 +260,59 @@ export default {
       links: [
         { label: "Download", url: "https://github.com/Ricolinos/ipod-custom-os", icon: "download" },
         { label: "Source", url: "https://github.com/Ricolinos/ipod-custom-os", icon: "source" }
+      ]
+    },
+
+    {
+      id: "spun",
+      menu: ["Spun", "Top Artists", "Achievements", "Settings"],
+      name: "Spun",
+      maker: "Siebe Majoor (majorsiebe)",
+      categories: ["players", "games"],
+      status: "stable",
+      version: "v2.0",
+      updated: "2026-12-02",
+      github: "majorsiebe/Stats_for_iPod",
+      stars: null,
+      license: "GPL-2.0",
+      basedOn: "rockbox",
+      blurb: "Spotify Wrapped that lives on your iPod: a Rockbox plugin that reads your listening log and turns it into cards with your top artists, songs and albums, listening time, a year heatmap and 345 achievements.",
+      more: [
+        "Spun reads Rockbox’s own `playback.log` and shows it on the iPod, so you don’t need a computer to see your stats. It turns logging on for you on a fresh install. It ships as a patched Rockbox build rather than a standalone `.rock` file, so it replaces your Rockbox binary and an official Rockbox update will remove it until you reinstall.",
+        "Each release has a “Conservative” and a “Full” build. Conservative keeps Rockbox’s plugin memory limit and handles about 20,000 played tracks on a Classic or 4,500 on a Video. Full raises the limit to around 60,000 but leaves less music buffer and can break other plugins. Its maker advises against Full on a 30 GB iPod Video, and says the Full build for the Classic hasn’t been tested. On the Video, the new Bold and Poster themes come only with the Full build.",
+        "Its maker says it works best on flash-modded iPods, since it can keep waking a hard drive, and that the code was written with Claude. Set the iPod’s clock first and shut down properly by holding Play/Pause, or the last plays can be lost."
+      ],
+      features: [
+        "Top artists, songs and albums, with album art",
+        "Listening clock, skip report and a year heatmap",
+        "Week-by-week year overview and Year vs Year",
+        "16 listening types and 345 achievements",
+        "Classic, Bold and Poster themes",
+        "Saves cards as images, and a Favourites playlist of your top 100"
+      ],
+      devices: ["ipod-classic", "ipod-video"],
+      partial: [],
+      requires: "Rockbox already on the iPod, with its clock set",
+      install: [
+        "Read the project’s “Choosing a Build” section and pick Conservative or Full.",
+        "Back up your `.rockbox` folder. The zip replaces the Rockbox binary, including any other custom build.",
+        "Download the zip for your iPod from the latest release.",
+        "Extract it to the root of the iPod and replace existing files when asked.",
+        "Eject and reboot. Spun is in the main menu, and logging is turned on automatically."
+      ],
+      wayBack: "Copy your backed-up `.rockbox` folder back, or reinstall Rockbox the usual way. An official Rockbox update also removes Spun.",
+      files: [
+        { label: "iPod Classic 6G / 7G", file: "spun-v2.0-ipod6g.zip", device: "ipod-classic" },
+        { label: "iPod Video 5G / 5.5G", file: "spun-v2.0-ipodvideo.zip", device: "ipod-video" },
+        { label: "Full build, iPod Classic (untested)", file: "spun-v2.0-ipod6g-full.zip" },
+        { label: "Full build, iPod Video", file: "spun-v2.0-ipodvideo-full.zip" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/majorsiebe/Stats_for_iPod/releases/latest", icon: "download" },
+        { label: "Choosing a build", url: "https://github.com/majorsiebe/Stats_for_iPod#choosing-a-build", icon: "docs" },
+        { label: "Achievements list", url: "https://github.com/majorsiebe/Stats_for_iPod/blob/main/ACHIEVEMENTS.md", icon: "docs" },
+        { label: "All releases", url: "https://github.com/majorsiebe/Stats_for_iPod/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/majorsiebe/Stats_for_iPod", icon: "source" }
       ]
     },
 
@@ -538,6 +592,57 @@ export default {
         { label: "FAQ", url: "https://repriseos.com/faq/", icon: "docs" },
         { label: "Installer source", url: "https://github.com/lgreitis/repriseos-installer", icon: "source" },
         { label: "Firmware source", url: "https://github.com/lgreitis/osos-lab", icon: "source" }
+      ]
+    },
+
+    {
+      id: "revisionos",
+      menu: ["Music", "Lyrics", "Extensions", "Games"],
+      name: "RevisionOS",
+      maker: "0xAu (aurelian-th)",
+      family: "stock",
+      basedOn: "repriseos",
+      categories: ["players", "audio", "interfaces", "games"],
+      status: "beta",
+      version: "1.76.0",
+      updated: null,
+      github: "aurelian-th/ipod-things",
+      stars: 4,
+      license: "GPL-3.0",
+      blurb: "A modular build of Apple\u2019s iPod Classic 2.0.5 firmware with add-on extensions: native FLAC up to 24-bit/192 kHz, synced lyrics, dark mode and themes, drag-and-drop music sync without iTunes, wired car audio and a few native games.",
+      more: [
+        "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS, and uses their `/Revola/` folder layout for now.",
+        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (iAP1 and iAP2 over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
+        "It only works on iPods formatted for Windows (FAT32), not Mac-formatted ones. On a 6th gen (80 GB or thick 160 GB) the remote and headset microphone still don\u2019t work, because that board lacks the chip for them. The repository doesn\u2019t include Apple\u2019s firmware: you supply your own `iPod_38.2.0.5.ipsw`. Most extensions are marked beta."
+      ],
+      features: [
+        "Native FLAC up to 24-bit/192 kHz",
+        "Synced and embedded lyrics",
+        "Dark mode, accent colours and themes",
+        "Drag-and-drop music sync without iTunes",
+        "Wired USB car audio (iAP1/iAP2)",
+        "Boots Apple\u2019s firmware or Rockbox too"
+      ],
+      devices: ["ipod-classic"],
+      partial: [],
+      requires: "An iPod Classic 6G, 6.5G or 7G formatted for Windows (FAT32), a direct USB cable, and your own copy of `iPod_38.2.0.5.ipsw`",
+      install: [
+        "Back up your music and iPod data.",
+        "Open Revision Manager on your Mac, Windows or Linux computer and choose your `iPod_38.2.0.5.ipsw`.",
+        "Pick the extensions, games and apps to bundle, or start with the recommended set.",
+        "Put the iPod in DFU mode (Hold off, then hold Menu and Select for about 12 seconds until the screen goes black) and follow the app\u2019s steps. It backs up the iPod\u2019s NOR flash first.",
+        "Eject, restart, and turn features on under Settings > Extensions. Coming from RepriseOS or RevolaOS, use Revision Manager\u2019s Migrate instead."
+      ],
+      wayBack: "Apple\u2019s firmware stays on the iPod: hold Menu at power-on to start it, Previous to start RevisionOS with every extension off, or Play/Pause for Rockbox if it\u2019s installed. A crashing extension is turned off on the next start, and you can delete its `.rvx` file from `/Revola/Extensions/`.",
+      files: [
+        { label: "iPod Classic 6G, 6.5G and 7G", file: "iPod_38.2.0.5.ipsw", device: "ipod-classic" }
+      ],
+      links: [
+        { label: "Install guide", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/install.md", icon: "install" },
+        { label: "Extensions", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/extensions.md", icon: "docs" },
+        { label: "Recovery and boot keys", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/recovery.md", icon: "docs" },
+        { label: "Releases", url: "https://github.com/aurelian-th/ipod-things/releases", icon: "release" },
+        { label: "Source", url: "https://github.com/aurelian-th/ipod-things", icon: "source" }
       ]
     },
 
