@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "repos": {
     "rockpod": {
       "stars": 283,
@@ -7,7 +7,7 @@
       "version": "5.5"
     },
     "rockpod-apple2026": {
-      "stars": 6,
+      "stars": 7,
       "updated": "2026-08-11"
     },
     "rpod": {
@@ -15,7 +15,7 @@
       "updated": "2026-10-28"
     },
     "podbox": {
-      "stars": 88,
+      "stars": 90,
       "updated": "2026-12-04"
     },
     "rodbox": {
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 563,
+      "stars": 564,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -42,7 +42,7 @@
       "version": "2.3.4"
     },
     "rockwheel": {
-      "stars": 88,
+      "stars": 89,
       "updated": "2026-12-02",
       "version": "2.2.1"
     },
@@ -55,9 +55,9 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 129,
+      "stars": 131,
       "updated": "2026-12-06",
-      "version": "0.5.0"
+      "version": "0.5.1"
     },
     "spun": {
       "stars": 12,
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 47,
+      "stars": 49,
       "updated": "2026-12-02"
     }
   },
@@ -88,6 +88,11 @@
     {
       "id": "repriseos",
       "version": "0.5.0",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "repriseos",
+      "version": "0.5.1",
       "date": "2026-12-06"
     }
   ]
