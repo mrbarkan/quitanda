@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "repos": {
     "rockpod": {
-      "stars": 283,
+      "stars": 284,
       "updated": "2026-08-01",
       "version": "5.5"
     },
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 564,
+      "stars": 565,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 131,
+      "stars": 134,
       "updated": "2026-12-06",
       "version": "0.5.1"
     },
@@ -65,8 +65,8 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 49,
-      "updated": "2026-12-02"
+      "stars": 58,
+      "updated": "2026-12-08"
     }
   },
   "changes": [
