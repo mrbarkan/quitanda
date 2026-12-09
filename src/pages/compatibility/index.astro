@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { firmwares, devices, href } from "../../lib/catalog.js";
-const cols = [...firmwares].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || a.name.localeCompare(b.name));
+import { firmwares, devices, href, byShelf } from "../../lib/catalog.js";
+const cols = [...firmwares].sort(byShelf);
 const fit = (f, d) => (f.devices.includes(d.id) ? "full" : (f.partial || []).includes(d.id) ? "partial" : "none");
 const LABEL = { full: "Supported", partial: "Partial", none: "Not supported" };
 ---

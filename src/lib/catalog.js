@@ -59,6 +59,10 @@ export const families = Object.entries(FAMILIES)
   .map(([id, v]) => ({ id, ...v }));
 export const deviceById = Object.fromEntries(devices.map((d) => [d.id, d]));
 
+/** Shelf order: pinned listings first (1, 2, … then plain `true`), the rest by name. */
+const pinRank = (x) => (typeof x.pinned === "number" ? x.pinned : x.pinned ? 1000 : Infinity);
+export const byShelf = (a, b) => (pinRank(a) === pinRank(b) ? 0 : pinRank(a) < pinRank(b) ? -1 : 1) || a.name.localeCompare(b.name);
+
 // The house special: one listing in the spotlight on the home page. It shows
 // from `since` to `until`; the nightly build takes it down after that.
 export const special = (() => {

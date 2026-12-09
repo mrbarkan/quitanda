@@ -10,7 +10,8 @@
  * FIELDS
  *   maker        person or group who makes it
  *   categories   ids from `categories` below
- *   pinned       true to show it in the strip above the grid
+ *   pinned       puts it at the front of the shelf. A number sets the order
+ *                (1 comes first); `true` comes after the numbered ones
  *   status       "stable" | "beta" | "experimental" | "archived"
  *                Go by the best release people can get. If there is a stable
  *                release, it is "stable", even when a beta channel runs next
@@ -354,7 +355,8 @@ export default {
       name: "PodBox",
       maker: "anthonyfletcher",
       categories: ["players", "interfaces", "audio", "games"],
-      status: "beta",
+      pinned: 1,
+      status: "stable",
       version: null,
       updated: null,
       github: "anthonyfletcher/podbox",
