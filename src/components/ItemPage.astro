@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 import ShareRow from "./ShareRow.astro";
 import Ripeness from "./Ripeness.astro";
 import Sticker from "./Sticker.astro";
+import CompareToggle from "./CompareToggle.astro";
 import { byId, builtOn, deviceById, devices, categoryById, themeTargets, fmt, plain, fmtDate, isNumbered, href, suggestedBy, contributorSlug } from "../lib/catalog.js";
 
 const { item } = Astro.props;
@@ -104,11 +105,10 @@ const getTitle = `Get ${item.name}${isNumbered(item.version) ? " " + item.versio
             {item.license && (<><dt>License</dt><dd>{item.license}</dd></>)}
             {credits.length > 0 && (<><dt>Suggested by</dt><dd class="credit">{credits.map((h, i) => <>{i > 0 && ", "}<a href={href(`/contributors/#${contributorSlug(h)}`)}>{h}</a></>)}</dd></>)}
           </dl>
-          {links.length > 1 && (
-            <div class="item-actions">
-              {links.slice(1).map((l) => (<a class="share-btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>))}
-            </div>
-          )}
+          <div class="item-actions">
+            {links.slice(1).map((l) => (<a class="share-btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>))}
+            <CompareToggle id={item.id} kind={item.type} name={item.name} />
+          </div>
           <ShareRow url={pageUrl} title={`${item.name}: ${plain(item.blurb)}`} />
           <p class="aside-note">Something out of date or wrong? <a href={href(`/suggest/?fix=${item.id}`)}>Suggest a fix</a></p>
         </aside>

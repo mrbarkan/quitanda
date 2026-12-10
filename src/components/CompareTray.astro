@@ -1,0 +1,26 @@
+---
+// The bar that slides up once something is picked to compare, and the small
+// index the "Compare" buttons need to name what is in it.
+import { firmwares, apps, href } from "../lib/catalog.js";
+import { COPY } from "../data/copy.js";
+const { show = true } = Astro.props;
+const index = Object.fromEntries([
+  ...firmwares.map((x) => [x.id, { name: x.name, kind: "firmware" }]),
+  ...apps.map((x) => [x.id, { name: x.name, kind: "app" }]),
+]);
+---
+<script type="application/json" id="compare-index" set:html={JSON.stringify(index)} />
+<script type="application/json" id="compare-words" set:html={JSON.stringify(COPY.compare)} />
+{show && (
+  <aside class="cmp-tray" id="cmp-tray" aria-label="Compare" hidden data-one={COPY.compare.trayOne}>
+    <div class="cmp-tray-inner">
+      <span class="cmp-tray-n" id="cmp-tray-n" aria-hidden="true">0</span>
+      <ul class="cmp-tray-list" id="cmp-tray-list"></ul>
+      <p class="cmp-tray-note" id="cmp-tray-note" role="status"></p>
+      <a class="btn btn-accent" id="cmp-tray-go" href={href("/compare/")}>{COPY.compare.trayButton}</a>
+    </div>
+  </aside>
+)}
+<script>
+  import "../scripts/compare-tray.js";
+</script>
