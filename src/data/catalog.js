@@ -67,7 +67,7 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-12-05",
+  updatedOn: "2026-12-10",
 
   special: {
     id: "podbox",
@@ -85,9 +85,9 @@ export default {
   },
 
   latest: {
-    date: "2026-12-05",
+    date: "2026-12-10",
     lines: [
-      { label: "Added firmware", ids: ["pixo-plus", "spun", "revisionos"] },
+      { label: "Added firmware", ids: ["spielbox", "pixo-plus", "spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
@@ -446,6 +446,57 @@ export default {
         { label: "Build guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/BUILD.md", icon: "docs" },
         { label: "Recovery guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/RECOVERY.md", icon: "docs" },
         { label: "Checkpoints", url: "https://github.com/RodrigoM09/RodBox/tags", icon: "release" }
+      ]
+    },
+
+    {
+      id: "spielbox",
+      menu: ["Music", "Games", "Video", "Wikipedia"],
+      name: "Spielbox",
+      maker: "Zeyphers",
+      categories: ["players", "games"],
+      status: "beta",
+      version: null,
+      updated: "2026-12-07",
+      github: "Zeyphers/spielbox",
+      stars: 3,
+      license: "GPL-2.0",
+      basedOn: "podbox",
+      blurb: "PodBox with a games carousel on the home screen: Undertale, DOOM, a block-building game, Rockbox’s classic games, emulators, a video player and an offline Wikipedia. Your music works as before.",
+      more: [
+        "Spielbox is a fork of PodBox, so everything PodBox does is still there: art beside every list, colors that follow the music, the Playlist Engine and the Playback Report. On top of that, Games on the home screen opens a cover-flow carousel. It has DOOM (bring your own WAD, or the free shareware one), PodCraft, a block-building game made for the click wheel, ten of Rockbox’s games, Parachute, and emulators for Game Boy and Game Boy Color, ZX Spectrum, Chip-8 and arcade Pac-Man. You supply the ROMs. A Video row plays MPEG files, and an offline Wikipedia reads packs you make on your computer from a Kiwix download.",
+        "Undertale runs at about 30 frames a second on a Classic, but you need your own copy (version 1.08), and putting it on the iPod needs a setup app that isn’t out yet. Super Mario 64 shows up in the list but doesn’t start until its build tool is released. Undertale, DOOM and PodCraft pause your music while they run.",
+        "Its maker has tested everything on a real iPod Classic. The iPod Video builds have only been run in a simulator so far, and Undertale on the Video needs the 60 or 80 GB model. The first release came out on 7 December 2026."
+      ],
+      features: [
+        "Games carousel on the home screen",
+        "Undertale and DOOM, with your own game files",
+        "PodCraft, a block-building game for the click wheel",
+        "Game Boy, ZX Spectrum, Chip-8 and Pac-Man emulators",
+        "Ten of Rockbox’s classic games, plus Parachute",
+        "Video player for MPEG files",
+        "Offline Wikipedia, searchable from the wheel",
+        "Everything PodBox does"
+      ],
+      devices: ["ipod-classic"],
+      partial: ["ipod-video"],
+      devicesNote: "The iPod Video builds haven’t been tried on a real iPod yet, only in a simulator. Undertale on the Video needs the 60 or 80 GB model.",
+      requires: "Rockbox bootloader, and an iPod formatted for Windows (FAT32)",
+      install: [
+        "If the iPod doesn’t already run Rockbox, Rockpod or PodBox, install the Rockbox bootloader with Rockbox Utility, ticking only Bootloader. Installing Rockbox itself would replace Spielbox.",
+        "Download the zip for your model from the latest release.",
+        "Unzip it to the root of the iPod so `.rockbox` sits beside your music. To update, do the same; settings, the music database and saves are kept.",
+        "Add games: a WAD in `/DOOM`, ROMs in `/Games`, and `.mpg` videos in `/Video`.",
+        "Hold Menu and Select together for a second to leave any game."
+      ],
+      files: [
+        { label: "iPod Classic 6G / 7G", file: "spielbox-ipod6g.zip", device: "ipod-classic" },
+        { label: "iPod Video 5G / 5.5G", file: "spielbox-ipodvideo.zip", device: "ipod-video" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/Zeyphers/spielbox/releases/latest", icon: "download" },
+        { label: "Showcase video", url: "https://www.youtube.com/watch?v=h5Y6hAM3iAQ", icon: "info" },
+        { label: "Source", url: "https://github.com/Zeyphers/spielbox", icon: "source" }
       ]
     },
 
