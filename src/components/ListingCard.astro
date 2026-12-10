@@ -3,6 +3,7 @@
 import ScreenArt from "./ScreenArt.astro";
 import Ripeness from "./Ripeness.astro";
 import Sticker from "./Sticker.astro";
+import CompareToggle from "./CompareToggle.astro";
 import { href, plain, deviceById, categoryById, special } from "../lib/catalog.js";
 import { COPY } from "../data/copy.js";
 const { item } = Astro.props;
@@ -47,6 +48,9 @@ const fit = isApp
     <p class="blurb">{plain(item.blurb)}</p>
     <p class="fw-fit" data-fit data-default={fit}>{fit}</p>
     {all.length > 0 && <p class="fw-reports" data-reports={item.id} hidden><a href={href(`${item.path}#reports`)}></a></p>}
-    <a class="btn" href={href(item.path)}>See {item.name}<span aria-hidden="true">→</span></a>
+    <div class="fw-actions">
+      <a class="btn" href={href(item.path)}>See {item.name}<span aria-hidden="true">→</span></a>
+      <CompareToggle id={item.id} kind={item.type} name={item.name} />
+    </div>
   </div>
 </article>

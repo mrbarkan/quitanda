@@ -83,4 +83,28 @@ export const COPY = {
     button: "Back to the shop",
     screen: ["No page here", "Check the address", "or head back"],
   },
+
+  // ---------- the compare page, and the "Compare" buttons on listings ----------
+  compare: {
+    // Same two-part headline as the home page: chunky letters, then script.
+    headline: "Side by",
+    headlineScript: "side.",
+    intro: "Pick up to three firmwares, or three apps, and see how they stack up. Rows where they differ get a mark.",
+    // The button on every listing card and listing page.
+    button: "Compare",
+    // The bar at the bottom of the screen once something is picked.
+    trayButton: "Compare them",
+    trayOne: "Pick one more to compare",
+    // When someone mixes a firmware and an app.
+    trayMixed: "Firmware and apps don't line up, so this starts a new comparison.",
+    trayFull: "Three is the most. Take one out first.",
+    onlyDifferences: "Only what's different",
+    add: "Add one",
+    emptyTitle: "Nothing picked yet.",
+    emptyText: "Press Compare on any listing, choose below, or start with one of these:",
+    // The little tags that point out who wins a row.
+    newest: "Newest",
+    mostIpods: "Fits the most",
+    mostStars: "Most stars",
+  },
 };

@@ -1,0 +1,8 @@
+---
+// "Compare": adds a listing to the compare bar, or takes it out again.
+import { COPY } from "../data/copy.js";
+const { id, kind, name } = Astro.props;
+---
+<button type="button" class="cmp-toggle" data-compare={id} data-kind={kind} aria-pressed="false" aria-label={`${COPY.compare.button} ${name}`}>
+  <i aria-hidden="true"></i>{COPY.compare.button}
+</button>

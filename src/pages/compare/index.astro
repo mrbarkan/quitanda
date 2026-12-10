@@ -1,0 +1,167 @@
+---
+// Two or three listings side by side. Every listing's column is built here at
+// build time and hidden; the page script shows the picked ones, in order, and
+// marks the rows where they differ.
+import Base from "../../layouts/Base.astro";
+import Sticker from "../../components/Sticker.astro";
+import Ripeness from "../../components/Ripeness.astro";
+import Icon from "../../components/Icon.astro";
+import { firmwares, apps, devices, byId, byShelf, fmtDate, fmt, plain, href, isNumbered, FAMILIES } from "../../lib/catalog.js";
+import { COPY } from "../../data/copy.js";
+const C = COPY.compare;
+
+const fw = [...firmwares].sort(byShelf);
+const ap = [...apps].sort(byShelf);
+const all = [...fw, ...ap];
+
+// The rows, top to bottom. `kinds` says which listings have the row.
+const ROWS = [
+  { id: "status", label: "Ripeness", kinds: ["firmware", "app"] },
+  { id: "version", label: "Version", kinds: ["firmware", "app"] },
+  { id: "updated", label: "Last release", kinds: ["firmware", "app"] },
+  { id: "family", label: "Built on", kinds: ["firmware"] },
+  { id: "platforms", label: "Runs on", kinds: ["app"] },
+  { id: "price", label: "Price", kinds: ["app"] },
+  { id: "ipods", label: "iPods", kinds: ["firmware", "app"] },
+  { id: "requires", label: "Needs first", kinds: ["firmware", "app"] },
+  { id: "features", label: "What it adds", kinds: ["firmware", "app"] },
+  { id: "license", label: "License", kinds: ["firmware", "app"] },
+  { id: "stars", label: "GitHub stars", kinds: ["firmware", "app"] },
+];
+const rowLabel = (r, kind) => (r.id === "ipods" && kind === "app" ? "Syncs" : r.id === "features" && kind === "app" ? "What it does" : r.label);
+
+const ipodScore = (x) => x.devices.length + 0.5 * (x.partial || []).length;
+const fitOf = (x, d) => (x.devices.includes(d) ? "full" : (x.partial || []).includes(d) ? "partial" : "none");
+
+// A few matchups to start from when nothing is picked.
+const forks = (id) => fw.filter((f) => f.basedOn === id);
+const starters = [
+  { label: "Rockbox and its two biggest forks", ids: ["rockbox", ...forks("rockbox").sort((a, b) => (b.stars || 0) - (a.stars || 0)).slice(0, 2).map((f) => f.id)] },
+  { label: "Everything for the Classic, top of the shelf", ids: fw.filter((f) => f.devices.includes("ipod-classic") && !(f.categories || []).every((c) => c === "tools")).slice(0, 3).map((f) => f.id) },
+  { label: "Three ways to load music", ids: ap.slice(0, 3).map((a) => a.id) },
+].filter((s) => s.ids.length >= 2 && s.ids.every((id) => byId[id]));
+---
+<Base title="Compare" description="Put two or three iPod firmwares or library apps side by side: ripeness, version, iPods, features and license." section="" tray={false}>
+  <main class="wrap page cmp-page" id="compare" data-max="3">
+    <header class="intro">
+      <h1>{C.headline} <em>{C.headlineScript}</em></h1>
+      <p>{C.intro}</p>
+    </header>
+
+    <div class="cmp-bar">
+      <label class="cmp-diff" id="cmp-diff-wrap">
+        <input type="checkbox" id="cmp-diff" />
+        <span>{C.onlyDifferences}</span>
+      </label>
+      <span class="cmp-legend"><i class="cmp-mark" aria-hidden="true"></i>They differ here</span>
+    </div>
+
+    <section class="cmp-empty" id="cmp-empty" hidden>
+      <h2>{C.emptyTitle}</h2>
+      <p>{C.emptyText}</p>
+      <ul class="cmp-starters">
+        {starters.map((s) => (
+          <li>
+            <a href={href(`/compare/?ids=${s.ids.join(",")}`)}>
+              <strong>{s.label}</strong>
+              <span>{s.ids.map((id) => byId[id].name).join(" · ")}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="cmp-scroll">
+      <div class="cmp" id="cmp" style={`--rows: ${ROWS.length + 2}`}>
+        {["firmware", "app"].map((kind) => (
+          <div class="cmp-labels" data-labels={kind} hidden>
+            <div class="cmp-cell cmp-head-cell" data-row="head"></div>
+            {ROWS.map((r) => <div class="cmp-cell" data-row={r.id} hidden={!r.kinds.includes(kind)}><span>{rowLabel(r, kind)}</span></div>)}
+            <div class="cmp-cell" data-row="get"></div>
+          </div>
+        ))}
+
+        {all.map((x) => {
+          const kind = x.type;
+          const has = (id) => ROWS.find((r) => r.id === id).kinds.includes(kind);
+          const parent = x.basedOn ? byId[x.basedOn] : null;
+          const full = x.devices.length;
+          const part = (x.partial || []).length;
+          return (
+            <div class="cmp-col" data-col={x.id} data-kind={kind} hidden>
+              <div class="cmp-cell cmp-head-cell" data-row="head">
+                <button type="button" class="cmp-x" data-drop={x.id} aria-label={`Take ${x.name} out`}>×</button>
+                <Sticker version={x.version} status={x.status} seed={x.id} />
+                <div class="cmp-name">
+                  <p class="kicker">{x.maker}</p>
+                  <h2><a href={href(x.path)}>{x.name}</a></h2>
+                </div>
+                <p class="cmp-blurb">{plain(x.blurb)}</p>
+              </div>
+              <div class="cmp-cell" data-row="status" data-v={x.status}><span class="cmp-k">Ripeness</span><Ripeness status={x.status} /></div>
+              <div class="cmp-cell" data-row="version" data-v={x.version || ""}><span class="cmp-k">Version</span>{x.version ? <span class={isNumbered(x.version) ? "cmp-num" : ""}>{x.version}</span> : <span class="cmp-none">Not numbered</span>}</div>
+              <div class="cmp-cell" data-row="updated" data-v={x.updated || ""} data-score={x.updated || undefined} data-win={C.newest}><span class="cmp-k">Last release</span>{x.updated ? <time datetime={x.updated}>{fmtDate(x.updated)}</time> : <span class="cmp-none">Unknown</span>}</div>
+              {has("family") && (
+                <div class="cmp-cell" data-row="family" data-v={`${x.family || ""}|${x.basedOn || ""}`}>
+                  <span class="cmp-k">Built on</span>
+                  {x.id === "rockbox" ? <span>It’s the original</span> : parent ? <span>{FAMILIES[x.family]?.tag || "Fork"} of <a href={href(parent.path)}>{parent.name}</a></span> : <span>{FAMILIES[x.family]?.hint || "Its own thing"}</span>}
+                </div>
+              )}
+              {has("platforms") && (
+                <div class="cmp-cell" data-row="platforms" data-v={(x.platforms || []).join("|")}>
+                  <span class="cmp-k">Runs on</span>
+                  {(x.platforms || []).length ? <div class="chips">{x.platforms.map((p) => <span class="chip">{p}</span>)}</div> : <span class="cmp-none">Not listed</span>}
+                </div>
+              )}
+              {has("price") && <div class="cmp-cell" data-row="price" data-v={x.price || ""}><span class="cmp-k">Price</span>{x.price || <span class="cmp-none">Not listed</span>}</div>}
+              <div class="cmp-cell" data-row="ipods" data-v={`${x.devices.join(" ")}|${(x.partial || []).join(" ")}`} data-score={ipodScore(x)} data-win={C.mostIpods}>
+                <span class="cmp-k">{kind === "app" ? "Syncs" : "iPods"}</span>
+                <p class="cmp-count"><strong>{full}</strong> of {devices.length}{part > 0 && <>, plus {part} partly</>}</p>
+                <p class="cmp-mine" data-mine hidden></p>
+                <ul class="cmp-ipods" aria-label={`iPods ${x.name} ${kind === "app" ? "syncs" : "runs on"}`}>
+                  {devices.map((d) => {
+                    const f = fitOf(x, d.id);
+                    return <li class={`fit-${f}`} data-device={d.id} title={`${d.name}: ${f === "full" ? "yes" : f === "partial" ? "partly" : "no"}`}><i class={`dot dot-${f}`} aria-hidden="true"></i>{d.short}<span class="sr-text">{f === "full" ? ": yes" : f === "partial" ? ": partly" : ": no"}</span></li>;
+                  })}
+                </ul>
+              </div>
+              <div class="cmp-cell" data-row="requires" data-v={x.requires || ""}><span class="cmp-k">Needs first</span>{x.requires ? <span set:html={fmt(x.requires)} /> : <span class="cmp-none">Nothing listed</span>}</div>
+              <div class="cmp-cell" data-row="features" data-v={(x.features || []).join("|")}>
+                <span class="cmp-k">{kind === "app" ? "What it does" : "What it adds"}</span>
+                {(x.features || []).length ? <ul class="cmp-feats">{x.features.map((f) => <li set:html={fmt(f)} />)}</ul> : <span class="cmp-none">Nothing listed</span>}
+              </div>
+              <div class="cmp-cell" data-row="license" data-v={x.license || ""}><span class="cmp-k">License</span>{x.license || <span class="cmp-none">Not listed</span>}</div>
+              <div class="cmp-cell" data-row="stars" data-v={x.stars ?? ""} data-score={x.stars ?? undefined} data-win={C.mostStars}><span class="cmp-k">GitHub stars</span>{x.stars != null ? <span class="cmp-num">{x.stars.toLocaleString("en-US")}</span> : <span class="cmp-none">Not on GitHub</span>}</div>
+              <div class="cmp-cell cmp-get" data-row="get">
+                <a class="btn" href={href(x.path)}>See {x.name}<span aria-hidden="true">→</span></a>
+                {(x.links || [])[0] && <a class="more-link" href={x.links[0].url} target="_blank" rel="noopener">{x.links[0].label} at the source <Icon name={x.links[0].icon} /></a>}
+              </div>
+            </div>
+          );
+        })}
+
+        <div class="cmp-col cmp-add" id="cmp-add" hidden>
+          <div class="cmp-cell cmp-head-cell" data-row="head">
+            <label class="cmp-add-box">
+              <span class="cmp-add-plus" aria-hidden="true">+</span>
+              <span class="control-label">{C.add}</span>
+              <span class="select">
+                <select class="field" id="cmp-pick" aria-label={C.add}>
+                  <option value="">Choose…</option>
+                  <optgroup label="Firmware" data-kind="firmware">{fw.map((x) => <option value={x.id}>{x.name}</option>)}</optgroup>
+                  <optgroup label="Library apps" data-kind="app">{ap.map((x) => <option value={x.id}>{x.name}</option>)}</optgroup>
+                </select>
+                <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" id="cmp-device-names" set:html={JSON.stringify(Object.fromEntries(devices.map((d) => [d.id, d.short])))} />
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/compare.js";
+</script>
