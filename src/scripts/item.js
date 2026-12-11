@@ -2,6 +2,7 @@
 // the right file, a plain "runs on yours" line, a checklist that remembers
 // its ticks, and the "does it work on yours?" reports.
 import { loadReports, sendReport } from "../lib/reports.js";
+import { CLICK } from "../lib/analytics.js";
 import { onUser } from "./account.js";
 
 const page = document.getElementById("item");
@@ -32,6 +33,12 @@ if (picker) {
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
     $("file-name").textContent = button.dataset.file;
     $("get-label").textContent = `${$("get-label").dataset.plain} for ${button.dataset.short}`;
+    // With counting on, the click is counted under the iPod it was for.
+    const get = $("get-link");
+    if (get?.dataset.goatcounterClick) {
+      get.dataset.goatcounterClick = CLICK.get(page.dataset.item, button.dataset.device);
+      get.dataset.goatcounterTitle = `${get.dataset.goatcounterTitle.split(" for ")[0]} for ${button.dataset.short}`;
+    }
   };
   buttons.forEach((b) => b.addEventListener("click", () => choose(b)));
   const match = buttons.find((b) => b.dataset.device === mine);

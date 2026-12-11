@@ -195,6 +195,15 @@ A shared theme is hidden until an admin approves it. Its files can only be fetch
 
 The site shows Google AdSense ads, and `/privacy/#ads` describes them. `src/lib/ads.js` holds the publisher ID and the ad unit IDs. While the publisher ID is empty, nothing loads from AdSense. With it set, every page loads the AdSense script and the footer gets a "Privacy and cookie settings" link, and `/ads.txt` names the publisher. `src/components/Ad.astro` draws one labeled ad. It's placed at the bottom of listing pages and the end of blog posts. Before the ads go live, turn on Google's consent message for the EU, UK and Switzerland in AdSense › Privacy & messaging (with the "Privacy and cookie settings" link the pages mention). If the ads change, for example another ad network is added, update `/privacy/` and `/gdpr/` in the same commit.
 
+Visits are counted with [GoatCounter](https://www.goatcounter.com/), and `/privacy/#counting` describes it. `src/lib/analytics.js` holds the account's code; while it is empty, no counter loads. With it set, every page of the published site loads GoatCounter's script (never local development or the emulators), counts the page view, and counts clicks on elements that carry `countClick(name, title)`:
+
+- `get/<listing id>` for a listing's main button, with `/<device id>` added once an iPod's file is picked
+- `link/<listing id>/<label>` for a listing's other links
+- `compare-link/<listing id>` for the "at the source" links on `/compare/`
+- `theme/<theme id>` for theme downloads
+
+The site leaves two things out of what GoatCounter's script would send: anything after the "?" in the address, and the previous page when it was on this site. In GoatCounter's settings, keep "individual pageviews" off, so only totals are stored as the privacy page says.
+
 `contactEmail` in `SITE` (`src/lib/catalog.js`) is the address people write to about their data. It appears on both pages.
 
 The account page backs the promises those pages make: "Download my data", "Unsubscribe" and "Delete my account" (which removes the profile, settings, newsletter record, shared themes and their files, reports, and the sign-in). `src/lib/member.js` holds that code.

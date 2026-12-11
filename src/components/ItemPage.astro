@@ -7,6 +7,7 @@ import Ripeness from "./Ripeness.astro";
 import Sticker from "./Sticker.astro";
 import CompareToggle from "./CompareToggle.astro";
 import { byId, builtOn, deviceById, devices, categoryById, themeTargets, fmt, plain, fmtDate, isNumbered, href, suggestedBy, contributorSlug } from "../lib/catalog.js";
+import { countClick, CLICK } from "../lib/analytics.js";
 
 const { item } = Astro.props;
 const isApp = item.type === "app";
@@ -92,7 +93,7 @@ const getTitle = `Get ${item.name}${isNumbered(item.version) ? " " + item.versio
           )}
           {files.length > 0 && <p class="file-name" id="file-name">{files[0].file}</p>}
           {links.length > 0 && (
-            <a class="btn btn-lg" href={links[0].url} target="_blank" rel="noopener">
+            <a class="btn btn-lg" id="get-link" href={links[0].url} target="_blank" rel="noopener" {...countClick(CLICK.get(item.id), `Get ${item.name}`)}>
               <span id="get-label" data-plain={links[0].label}>{files.length > 0 ? `${links[0].label} for ${deviceById[files[0].device]?.short}` : links[0].label}</span>
               <Icon name={links[0].icon} />
             </a>
@@ -106,7 +107,7 @@ const getTitle = `Get ${item.name}${isNumbered(item.version) ? " " + item.versio
             {credits.length > 0 && (<><dt>Suggested by</dt><dd class="credit">{credits.map((h, i) => <>{i > 0 && ", "}<a href={href(`/contributors/#${contributorSlug(h)}`)}>{h}</a></>)}</dd></>)}
           </dl>
           <div class="item-actions">
-            {links.slice(1).map((l) => (<a class="share-btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>))}
+            {links.slice(1).map((l) => (<a class="share-btn" href={l.url} target="_blank" rel="noopener" {...countClick(CLICK.link(item.id, l.label), `${item.name}: ${l.label}`)}>{l.label}</a>))}
             <CompareToggle id={item.id} kind={item.type} name={item.name} />
           </div>
           <ShareRow url={pageUrl} title={`${item.name}: ${plain(item.blurb)}`} />
