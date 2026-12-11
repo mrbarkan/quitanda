@@ -20,4 +20,6 @@ Quitanda is a one-person side project, not a business. To help cover the domain 
 - Quitanda still runs no analytics and sets no cookies of its own.
 - Your account data (name, email, profile, themes) is never sold or given to advertisers.
 
+**Update, December 2026:** the site now counts visits, without cookies. [Counting visits, without cookies](/blog/counting-visits-without-cookies/) says what is counted.
+
 The [privacy policy](/privacy/#ads) has the details. If something about the ads bothers you, [tell us](/about/#add-or-correct-a-listing).

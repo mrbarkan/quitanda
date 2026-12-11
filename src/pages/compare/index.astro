@@ -7,6 +7,7 @@ import Sticker from "../../components/Sticker.astro";
 import Ripeness from "../../components/Ripeness.astro";
 import Icon from "../../components/Icon.astro";
 import { firmwares, apps, devices, byId, byShelf, fmtDate, fmt, plain, href, isNumbered, FAMILIES } from "../../lib/catalog.js";
+import { countClick, CLICK } from "../../lib/analytics.js";
 import { COPY } from "../../data/copy.js";
 const C = COPY.compare;
 
@@ -134,7 +135,7 @@ const starters = [
               <div class="cmp-cell" data-row="stars" data-v={x.stars ?? ""} data-score={x.stars ?? undefined} data-win={C.mostStars}><span class="cmp-k">GitHub stars</span>{x.stars != null ? <span class="cmp-num">{x.stars.toLocaleString("en-US")}</span> : <span class="cmp-none">Not on GitHub</span>}</div>
               <div class="cmp-cell cmp-get" data-row="get">
                 <a class="btn" href={href(x.path)}>See {x.name}<span aria-hidden="true">→</span></a>
-                {(x.links || [])[0] && <a class="more-link" href={x.links[0].url} target="_blank" rel="noopener">{x.links[0].label} at the source <Icon name={x.links[0].icon} /></a>}
+                {(x.links || [])[0] && <a class="more-link" href={x.links[0].url} target="_blank" rel="noopener" {...countClick(CLICK.compare(x.id), `Compare: ${x.name} at the source`)}>{x.links[0].label} at the source <Icon name={x.links[0].icon} /></a>}
               </div>
             </div>
           );

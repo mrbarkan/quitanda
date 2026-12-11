@@ -16,6 +16,7 @@ import { href } from "../../lib/catalog.js";
 <script>
   import { getApproved, isOwnFile, remixesOf } from "../../lib/themes-read.js";
   import { onUser, loadAuth } from "../../scripts/account.js";
+  import { countClick, CLICK, bindCountedClicks } from "../../lib/analytics.js";
   import { h, pageData, link, fmtDate, consoleSwatch, ownShots, statusPill, installSteps, fileHref, themeCard, isRemix, sourceHref, hostOf } from "../../scripts/theme-ui.js";
 
   const { targets, devices } = pageData();
@@ -89,7 +90,7 @@ import { href } from "../../lib/catalog.js";
         h("h1", {}, theme.name),
         theme.description ? h("p", { class: "item-blurb" }, theme.description) : null,
         h("div", { class: "item-actions" },
-          isOwnFile(theme.file?.url) ? h("a", { class: "btn", href: fileHref(theme.file.url), target: "_blank", rel: "noopener" }, "Download theme") : null,
+          isOwnFile(theme.file?.url) ? h("a", { class: "btn", href: fileHref(theme.file.url), target: "_blank", rel: "noopener", ...countClick(CLICK.theme(theme.id), `Theme: ${theme.name}`) }, "Download theme") : null,
           theme.file?.size ? h("span", { class: "theme-size" }, `${Math.max(1, Math.round(theme.file.size / 1024))} KB`) : null
         ),
         h("div", { class: "share" }, h("span", { class: "share-label" }, "Share"), copy, prompt,
@@ -125,6 +126,7 @@ import { href } from "../../lib/catalog.js";
       confirmBox,
     ];
     view.replaceChildren(...parts.filter(Boolean));
+    bindCountedClicks();
     status.hidden = true;
     view.hidden = false;
   }

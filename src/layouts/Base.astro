@@ -5,6 +5,7 @@ import CompareTray from "../components/CompareTray.astro";
 import { SITE, href, absolute, fmtDate, updatedOn } from "../lib/catalog.js";
 import { providers } from "../lib/firebase-config.js";
 import { ADS, adsOn } from "../lib/ads.js";
+import { countingOn, COUNT_URL, COUNT_ONLOAD } from "../lib/analytics.js";
 import { COPY } from "../data/copy.js";
 
 const PROVIDER_NAMES = { google: "Google", github: "GitHub" };
@@ -50,6 +51,12 @@ const nav = [
       <>
         <meta name="google-adsense-account" content={ADS.client} />
         <script async is:inline src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>
+      </>
+    )}
+    {countingOn && (
+      <>
+        <script is:inline>window.goatcounter = { no_onload: true };</script>
+        <script is:inline data-goatcounter={COUNT_URL} async src="https://gc.zgo.at/count.js" onload={COUNT_ONLOAD}></script>
       </>
     )}
   </head>
