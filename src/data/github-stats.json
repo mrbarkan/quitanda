@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "repos": {
     "rockpod": {
       "stars": 287,
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 576,
+      "stars": 577,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 150,
+      "stars": 151,
       "updated": "2026-12-08",
       "version": "0.5.3"
     },
@@ -65,8 +65,8 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 105,
-      "updated": "2026-12-11"
+      "stars": 109,
+      "updated": "2026-12-12"
     },
     "spielbox": {
       "stars": 3,
