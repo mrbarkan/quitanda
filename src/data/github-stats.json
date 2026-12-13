@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "repos": {
     "rockpod": {
       "stars": 287,
@@ -16,7 +16,7 @@
     },
     "podbox": {
       "stars": 93,
-      "updated": "2026-12-04"
+      "updated": "2026-12-13"
     },
     "rodbox": {
       "stars": 0,
@@ -42,7 +42,7 @@
       "version": "2.3.4"
     },
     "rockwheel": {
-      "stars": 93,
+      "stars": 98,
       "updated": "2026-12-02",
       "version": "2.2.1"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 151,
+      "stars": 152,
       "updated": "2026-12-08",
       "version": "0.5.3"
     },
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 109,
+      "stars": 113,
       "updated": "2026-12-12"
     },
     "spielbox": {
