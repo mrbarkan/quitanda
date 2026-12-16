@@ -873,23 +873,8 @@ textarea.field { resize: vertical; line-height: 1.5; }
 .head-features { margin-top: 14px; }
 .head-features .feature-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
 .head-features .feature-grid li { padding: 13px 16px; border-radius: 14px; font-size: 15.5px; }
-/* Phones: listing cards lie on their side
-   so twelve of them aren't twelve screens of scrolling. */
 @media (max-width: 720px) {
   .hero { gap: 22px; }
-}
-@media (max-width: 560px) {
-  .fw-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
-  .fw-art { display: flex; align-items: center; }
-  .fw-art .bezel { padding: 10px; width: 100%; }
-  .fw-art .lcd-menu { font-size: 8px; }
-  .fw-art .lcd-menu > div { padding: 5px 6px; }
-  .fw-body { padding: 12px 14px 14px; gap: 6px; }
-  .fw-body .fw-name { font-size: 22px; }
-  .fw-body .blurb { -webkit-line-clamp: 3; line-clamp: 3; font-size: 14.5px; }
-  .fw-body .btn, .fw-body .cmp-toggle { min-height: 40px; padding: 0 14px; font-size: 14px; }
-  .fw-top .kicker { font-size: 11px; }
-  .fw-top .pill { padding: 4px 9px; font-size: 12px; }
 }
 /* Mods: the same label column on every card, so Skill and Fits line up down the page. */
 .mod-side .facts { grid-template-columns: 9.5em minmax(0, 1fr); }
@@ -1070,11 +1055,6 @@ body > main { flex: 1 0 auto; width: 100%; }
   .fresh .fresh-all { margin-left: 0; }
   .picker-head > div { gap: 6px 12px; font-size: 14px; }
   .picker-head .seg { padding: 0 14px; font-size: 14px; }
-  .fw-art { padding: 10px; border-bottom: 0; border-right: 2px solid var(--edge); }
-  .fw-art .bezel { padding: 6px; border-radius: 9px; box-shadow: none; }
-  .fw-art .sticker { width: 54px; right: 2px !important; top: 2px !important; }
-  .fw-body .fw-name { font-size: 18px; }
-  .fw-art .lcd-menu > div:nth-child(n + 4) { display: none; }
 }
 
 /* ---------- the house special: one listing in the spotlight ---------- */
@@ -1229,4 +1209,90 @@ body.has-tray .site-foot { padding-bottom: 110px; }
   .cmp-win { margin: 6px 0 0; display: table; }
   .cmp-count .cmp-win { margin-top: 6px; }
   .cmp-bar { margin-bottom: -20px; }
+}
+
+/* ====================================================================
+   THE PHONE PASS
+   How the shop folds onto a narrow screen, in one place. Nothing here
+   changes the look; it changes what sits beside what.
+   ==================================================================== */
+@media (max-width: 560px) {
+  /* Header: all six shelves on one row, nothing to swipe. */
+  .head-inner { padding-block: 8px 7px; gap: 2px 12px; }
+  .head-nav { width: 100%; margin-inline: 0; padding-right: 0; gap: 0; justify-content: space-between; mask-image: none; }
+  .head-nav a { padding: 8px 5px; font-size: 14px; }
+  .head-nav a[aria-current="page"] { padding-inline: 9px; }
+
+  /* Listing cards: the screen peeks over a strip in the ripeness color, the
+     sticker sits beside it at a size you can read, and the two actions share a row. */
+  .fw-grid { gap: 16px; }
+  .fw-art { height: 112px; padding: 14px 112px 0 16px; overflow: hidden; }
+  .fw-art .bezel { padding: 8px 8px 0; border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: none; }
+  .fw-art .bezel img, .fw-art .lcd-menu { border-radius: 4px 4px 0 0; }
+  .fw-art .bezel img { object-position: top; }
+  .fw-art .lcd-menu { font-size: 11px; }
+  .fw-art .lcd-menu > div { padding: 7px 10px; }
+  .fw-art .sticker { width: 80px; top: 50%; right: 16px; translate: 0 -50%; }
+  .fw-body { padding: 12px 16px 16px; gap: 8px; }
+  .fw-top .kicker { font-size: 11px; }
+  .fw-top .pill { padding: 4px 9px; font-size: 12px; }
+  .fw-body .fw-name { font-size: 20px; }
+  .fw-body .blurb { -webkit-line-clamp: 2; line-clamp: 2; font-size: 15px; }
+  .fw-actions { flex-wrap: nowrap; align-items: stretch; margin-top: 4px; }
+  .fw-actions .btn { flex: 1 1 auto; min-width: 0; justify-content: space-between; padding: 7px 14px; font-size: 14.5px; line-height: 1.2; text-align: left; }
+  .fw-actions .cmp-toggle { flex: none; padding: 0 14px; font-size: 14.5px; }
+
+  /* The key to the stickers: a tidy two by two. */
+  .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .legend .pill { font-size: 12.5px; white-space: normal; }
+
+  /* House special: points read as a list, and the button is a full key. */
+  .special { padding: 20px 16px 22px; gap: 18px; }
+  .special-text { font-size: 16px; }
+  .special-points { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .special-points li { border-radius: 12px; }
+  .special-actions { flex-direction: column; align-items: stretch; text-align: center; }
+
+  /* Fresh in: one arrival per line. */
+  .fresh > div { flex-direction: column; align-items: stretch; gap: 0; padding: 12px 14px 6px; }
+  .fresh strong { align-self: flex-start; margin-bottom: 4px; }
+  .fresh a { padding-block: 10px; white-space: normal; border-top: 1.5px dashed rgb(23 18 15 / 0.28); }
+  .fresh strong + a { border-top: 0; }
+
+  /* Listing pages: the way to get it comes right after what it is. */
+  .item-top { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
+  .item-head { display: contents; }
+  .item-top > .get-panel { order: 2; flex: none; padding: 20px; margin-block: 6px; }
+  .head-features { order: 3; margin-top: 0; }
+  .item-title .sticker-lg { width: 104px; }
+  .item-blurb { font-size: 18px; }
+  .head-features .feature-grid { display: block; padding: 2px 16px; background: var(--panel); border: 1.5px solid var(--edge); border-radius: var(--r-card); }
+  .head-features .feature-grid li { padding: 13px 0; background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
+  .head-features .feature-grid li:first-child { border-top: 0; }
+  .get-panel .item-actions, .get-panel .share { display: grid; grid-template-columns: 1fr 1fr; }
+  .get-panel .item-actions > *, .get-panel .share > * { justify-content: center; }
+  .get-panel .share-label { grid-column: 1 / -1; }
+
+  /* Mods: links are full keys, and the facts column leaves room for the iPod names. */
+  .mod-main .item-actions { flex-direction: column; align-items: stretch; }
+  .mod-main .item-actions .btn { justify-content: flex-start; padding-block: 8px; text-align: left; line-height: 1.25; }
+  .mod-main .item-actions .btn .icon:last-child { margin-left: auto; }
+  .mod-side .facts { grid-template-columns: 6.5em minmax(0, 1fr); }
+
+  /* Guides: the steps are a list, and the which-iPod table keeps its names in view as you swipe. */
+  .jump-steps { flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 2px 16px; background: var(--panel); border: 1.5px solid var(--edge); border-radius: var(--r-card); }
+  .jump-steps a { min-height: 46px; padding: 0; background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
+  .jump-steps a:first-child { border-top: 0; }
+  .fit-table { min-width: 470px; font-size: 14.5px; }
+  .fit-table th, .fit-table td { padding: 10px 12px; }
+  .fit-table tbody th { position: sticky; left: 0; background: var(--panel); }
+
+  /* Compatibility: a narrower name column, so more than one firmware shows at a time. */
+  .matrix th, .matrix td { padding: 10px 8px; }
+  .matrix tbody th { white-space: normal; min-width: 124px; max-width: 124px; }
+  .matrix tbody th small { font-size: 12px; }
+}
+/* Very narrow phones: the shelf names go back to a row you swipe. */
+@media (max-width: 374px) {
+  .head-nav { width: calc(100% + 20px); margin-inline: 0 -20px; padding-right: 24px; gap: 4px; justify-content: flex-start; mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 }

@@ -25,7 +25,7 @@ const steps = [
         <p class="guide-kicker">Start here · iPod owners</p>
         <h1>Give your iPod a second life</h1>
         <p>This guide takes you from an iPod in a drawer to one running new firmware, full of music, with a look you chose. Set aside an hour for the first install. Nothing here needs you to open the iPod.</p>
-        <nav class="jump" aria-label="Steps">
+        <nav class="jump jump-steps" aria-label="Steps">
           {steps.map(([id, title], i) => <a href={`#${id}`}>{i + 1}. {title}</a>)}
         </nav>
       </header>
@@ -33,7 +33,7 @@ const steps = [
       <h2 id="which">1. Find out which iPod you have</h2>
       <p>Everything depends on the model. Turn the iPod over: the model number is engraved in small print on the back and usually starts with an A. Find it below, then follow the link to see the shop filtered to your iPod.</p>
       <div class="table-scroll">
-        <table class="plain-table">
+        <table class="plain-table fit-table">
           <thead><tr><th>iPod</th><th>On the back</th><th>Sold</th><th>What runs on it</th></tr></thead>
           <tbody>
             {devices.map((d) => (
