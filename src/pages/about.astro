@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { SITE, STATUS, href } from "../lib/catalog.js";
 ---
-<Base title="About" description="What Quitanda is, how listings are chosen and checked, and who runs it." section="about">
+<Base title="About" description="What Quitanda is, where the listings come from, and who runs it." section="about">
   <main class="wrap page narrow">
     <article class="prose">
       <header><h1>About Quitanda</h1></header>
@@ -13,7 +13,8 @@ import { SITE, STATUS, href } from "../lib/catalog.js";
       <p>In Portuguese, a quitanda is the small neighborhood shop that sells fruit. You look over what’s fresh and pick what you like. The iPod came with one flavor. Here you choose your own.</p>
 
       <h2>How listings work</h2>
-      <p>Listings are compiled from each project’s own public pages: its repository, release notes and website. Quitanda links to the project’s downloads and doesn’t host firmware files. Versions, dates and GitHub stars are refreshed automatically every night.</p>
+      <p><strong>Heads up: Quitanda is in beta.</strong> The site was built with a lot of AI help, and nobody has gone through and tested every listing yet. Treat it as a starting point, not a recommendation.</p>
+      <p>Listings are pulled from each project’s own public pages: its repository, release notes and website. Quitanda links to the project’s downloads and doesn’t host firmware files. Versions, dates and GitHub stars are refreshed automatically every night.</p>
       <p>Status follows the fruit, with the plain word beside it:</p>
       <ul>
         <li><span class="pill pill-stable">{STATUS.stable.ripeness} · {STATUS.stable.plain}</span> There is a stable release you can install. A beta channel next to it doesn’t change that.</li>
@@ -35,7 +36,7 @@ import { SITE, STATUS, href } from "../lib/catalog.js";
       <p>Screenshots come from each project’s own pages and are credited on the listing. If one is yours and you’d like it removed, open an issue and it will come down.</p>
 
       <h2>Who runs it</h2>
-      <p>Quitanda is run by <a href="https://github.com/mrbarkan">mrbarkan</a>, who also makes <a href={href("/apps/cratedigger/")}>CrateDigger</a>, one of the library apps listed here. It’s listed on the same terms as everything else.</p>
+      <p>Quitanda is run by David (<a href="https://github.com/mrbarkan">mrbarkan</a>) in Brazil, who also makes <a href={href("/apps/cratedigger/")}>CrateDigger</a>, one of the library apps listed here. It’s listed on the same terms as everything else.</p>
 
       <h2 id="privacy">Privacy</h2>
       <p>You can browse and download without an account. Quitanda isn’t a business, but it shows a few small Google ads to help pay for itself, and it counts visits with a counter that sets no cookies and keeps only totals. Signing in and the newsletter are optional, your data is never sold or shared for marketing, and you can download or delete it yourself. The <a href={href("/privacy/")}>privacy policy</a> has the details, and <a href={href("/gdpr/")}>your data rights</a> explains how to use them.</p>

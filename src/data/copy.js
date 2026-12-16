@@ -21,7 +21,7 @@ export const COPY = {
     headline: "Pick your",
     headlineScript: "flavor.",
     // One or two short sentences beside the headline.
-    intro: "A quitanda is a corner fruit shop. This one is for iPods: tap yours to see what runs on it.",
+    intro: "A quitanda is a corner fruit shop. This one's for iPods: tap yours to see what runs on it. It's in beta, and the listings aren't hand-checked yet.",
     // An optional small line above the headline. Empty means it isn't shown.
     kicker: "",
 
@@ -33,7 +33,7 @@ export const COPY = {
 
     // The spotlight under the iPod picker. Which listing it shows, and what
     // it says about it, is the `special` block at the top of catalog.js.
-    special: { stickerTop: "House", stickerMain: "Special", kicker: "House special", picked: "Picked on", button: "See" },
+    special: { stickerTop: "House", stickerMain: "Special", kicker: "House special", picked: "Since", button: "See" },
 
     // The little screen that lists what came in lately.
     freshTitle: "Fresh in",
@@ -45,12 +45,12 @@ export const COPY = {
     mods: { title: "Hardware mods", text: "Parts that keep it going." },
 
     watchTitle: "Still on the tree",
-    watchText: "Projects that can't be installed yet. Each one moves onto the shelves once it ships.",
+    watchText: "Projects you can't install yet. They move to the shelves once they ship.",
 
     guidesTitle: "New here? Start with a guide.",
 
     newsletterTitle: "Fresh arrivals, by email.",
-    newsletterText: "Occasional news about new firmware, themes and guides. Your name and email address are used for this and nothing else, and you can unsubscribe at any time.",
+    newsletterText: "Now and then, an email about new firmware, themes and guides. Your name and email are used for this and nothing else. Unsubscribe anytime.",
     newsletterButton: "Subscribe by email",
   },
 
@@ -63,7 +63,7 @@ export const COPY = {
   // ---------- the sign-in box ----------
   signIn: {
     title: "Sign in to Quitanda",
-    text: "Signing in lets you share themes and tell others what works on your iPod. Browsing and downloading never need an account.",
+    text: "Sign in to share themes, suggest listings and say what works on your iPod. You don't need an account to browse or download.",
   },
 
   // ---------- bottom of every page ----------
@@ -72,14 +72,14 @@ export const COPY = {
     madeBy: "Kept by David in Brazil, with a lot of AI help and a drawer full of iPods.",
     thanks: "Obrigado!",
     backToTop: "Menu",
-    warning: "Back up your music before you install anything or open your iPod. Everything listed here is made by independent developers and makers, and used at your own risk.",
+    warning: "Back up your music before you install anything or open your iPod. Everything here is made by independent developers and makers, isn't checked by Quitanda yet, and is used at your own risk.",
     legal: "Not affiliated with Apple Inc. iPod is a trademark of Apple Inc.",
   },
 
   // ---------- the "page not found" page ----------
   notFound: {
     title: "That shelf is empty.",
-    text: "The page you asked for isn't here. It may have moved when a listing was renamed.",
+    text: "Nothing here. It may have moved when a listing got renamed.",
     button: "Back to the shop",
     screen: ["No page here", "Check the address", "or head back"],
   },
@@ -89,14 +89,14 @@ export const COPY = {
     // Same two-part headline as the home page: chunky letters, then script.
     headline: "Side by",
     headlineScript: "side.",
-    intro: "Pick up to three firmwares, or three apps, and see how they stack up. Rows where they differ get a mark.",
+    intro: "Pick up to three firmwares or three apps and see how they stack up. Rows that differ get a mark.",
     // The button on every listing card and listing page.
     button: "Compare",
     // The bar at the bottom of the screen once something is picked.
     trayButton: "Compare them",
     trayOne: "Pick one more to compare",
     // When someone mixes a firmware and an app.
-    trayMixed: "Firmware and apps don't line up, so this starts a new comparison.",
+    trayMixed: "Firmware and apps can't be compared, so this starts a new comparison.",
     trayFull: "Three is the most. Take one out first.",
     onlyDifferences: "Only what's different",
     add: "Add one",
