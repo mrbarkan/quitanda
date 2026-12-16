@@ -19,7 +19,7 @@ const names = Object.fromEntries(devices.map((d) => [d.id, d.short]));
       ))}
     </div>
     <div class="fw-grid" id="grid">
-      {shelf.map((item) => <ListingCard item={item} />)}
+      {shelf.map((item) => <ListingCard item={item} level="h2" />)}
     </div>
     <p class="empty" id="apps-empty" hidden>No apps for this platform yet. <a href={href("/suggest/?kind=app")}>Suggest one</a>.</p>
     <p class="aside-note">Know an app that's missing? <a href={href("/suggest/?kind=app")}>Suggest it</a>. Looking for what runs on the iPod itself? <a href={href("/")}>Browse the firmware</a>.</p>
