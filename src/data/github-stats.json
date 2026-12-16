@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "repos": {
     "rockpod": {
-      "stars": 289,
+      "stars": 290,
       "updated": "2026-08-01",
       "version": "5.5"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 153,
+      "stars": 156,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 120,
+      "stars": 129,
       "updated": "2026-12-14"
     },
     "spielbox": {
@@ -73,7 +73,7 @@
       "updated": "2026-12-11"
     },
     "pixo-plus": {
-      "stars": 10,
+      "stars": 13,
       "updated": "2026-12-14",
       "version": "1.3.1"
     }
