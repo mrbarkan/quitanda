@@ -6,7 +6,8 @@ import Sticker from "./Sticker.astro";
 import CompareToggle from "./CompareToggle.astro";
 import { href, plain, deviceById, categoryById, special } from "../lib/catalog.js";
 import { COPY } from "../data/copy.js";
-const { item } = Astro.props;
+const { item, level = "h3" } = Astro.props;
+const Heading = level;
 const isApp = item.type === "app";
 const all = [...item.devices, ...(item.partial || [])];
 const words = [
@@ -42,7 +43,7 @@ const fit = isApp
       <span class="kicker">{item.maker}</span>
       <Ripeness status={item.status} />
     </div>
-    <h3><a href={href(item.path)}>{item.name}</a></h3>
+    <Heading class="fw-name"><a href={href(item.path)}>{item.name}</a></Heading>
     {special?.item.id === item.id && <p class="fw-special">{COPY.home.special.kicker}</p>}
     {item.familyTag && <p class="fw-family">{item.familyTag}</p>}
     <p class="blurb">{plain(item.blurb)}</p>
