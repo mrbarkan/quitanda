@@ -189,15 +189,15 @@ export default {
       basedOn: "rockbox",
       blurb: "A Rockbox fork for the Classic and Video that sends digital audio out of the dock connector, with a rewritten Cover Flow and colors taken from your album art.",
       more: [
-        "Rockpod is a drop-in replacement for official Rockbox: you unzip it over the existing install, with no reformat and no lost music. 5.5 fixes Bluetooth transmitters and car head units, held-button ghost clicks and 48 kHz playback speed, and limits USB audio to the Classic.",
-        "Digital audio out works with MFi accessories such as DACs, speakers and docks. A 6.0 alpha brings it to the iPod Video, untested on hardware."
+        "Rockpod drops in over official Rockbox: you unzip it over what’s there, and nothing is erased. Version 5.5 fixes problems with Bluetooth transmitters and car stereos, phantom clicks when a button is held, and 48 kHz files playing at the wrong speed. USB audio is now for the Classic only.",
+        "Digital audio out works with “Made for iPod” accessories such as DACs, speakers and docks. A 6.0 alpha brings it to the iPod Video, but it hasn’t been tried on a real one yet."
       ],
       features: [
-        "MFi digital audio over the dock connector (Classic)",
+        "Digital audio out of the dock port, for “Made for iPod” accessories (Classic)",
         "Cover Flow with seven visible slides and its own menu entry",
-        "Interface colors drawn from the playing album, with 500 ms fades",
+        "Interface colors taken from the playing album, with smooth fades",
         "Storage tuned for iFlash and SSD mods",
-        "Codec power-down when idle, charger detection",
+        "Powers down the audio chip when idle, and knows when it’s charging",
         "Strips “01 ” prefixes from track names"
       ],
       devices: ["ipod-classic", "ipod-video"],
@@ -233,15 +233,15 @@ export default {
       stars: null,
       license: "GPL-2.0, fonts excluded",
       basedOn: "rockpod",
-      blurb: "A Rockpod branch that lays a modern Apple-style interface over the Classic, with a split main menu and a Spanish-language shell.",
+      blurb: "A Rockpod branch that lays a modern Apple-style interface over the Classic, with a split main menu and an interface in Spanish.",
       more: [
-        "It keeps Rockpod’s digital audio out, Cover Flow and SSD-aware power management. Dynamic album colors are off by default. Its maker calls it an experimental beta: expect bugs and regressions, and keep a copy of your old `.rockbox` folder.",
+        "It keeps Rockpod’s digital audio out, Cover Flow and power saving for flash storage. Colors that follow the album art are off by default. Its maker calls it an experimental beta: expect bugs, and things that used to work breaking, and keep a copy of your old `.rockbox` folder.",
         "The bitmap fonts are derived from Apple’s SF Pro and SF Compact for educational use and are not covered by the GPL."
       ],
       features: [
-        "Apple2026 interface layer",
-        "Split root menu",
-        "Spanish-language shell",
+        "The Apple2026 look",
+        "Split main menu",
+        "Interface in Spanish",
         "Rockpod’s digital audio out and Cover Flow"
       ],
       devices: ["ipod-classic"],
@@ -279,8 +279,8 @@ export default {
       basedOn: "rockbox",
       blurb: "Spotify Wrapped that lives on your iPod: a Rockbox plugin that reads your listening log and turns it into cards with your top artists, songs and albums, listening time, a year heatmap and 345 achievements.",
       more: [
-        "Spun reads Rockbox’s own `playback.log` and shows it on the iPod, so you don’t need a computer to see your stats. It turns logging on for you on a fresh install. It ships as a patched Rockbox build rather than a standalone `.rock` file, so it replaces your Rockbox binary and an official Rockbox update will remove it until you reinstall.",
-        "Each release has a “Conservative” and a “Full” build. Conservative keeps Rockbox’s plugin memory limit and handles about 20,000 played tracks on a Classic or 4,500 on a Video. Full raises the limit to around 60,000 but leaves less music buffer and can break other plugins. Its maker advises against Full on a 30 GB iPod Video, and says the Full build for the Classic hasn’t been tested. On the Video, the new Bold and Poster themes come only with the Full build.",
+        "Spun reads Rockbox’s own `playback.log` and shows it on the iPod, so you don’t need a computer to see your stats. It turns logging on for you on a fresh install. It comes as a whole modified copy of Rockbox, not a plugin file you add, so it replaces the Rockbox on your iPod. Updating to official Rockbox removes it until you reinstall.",
+        "Each release has a “Conservative” and a “Full” build. Conservative keeps Rockbox’s normal memory limit for plugins and handles about 20,000 played tracks on a Classic or 4,500 on a Video. Full raises the limit to around 60,000, but leaves less memory for playing music and can break other plugins. Its maker advises against Full on a 30 GB iPod Video, and says the Full build for the Classic hasn’t been tested. On the Video, the new Bold and Poster themes come only with the Full build.",
         "Its maker says it works best on flash-modded iPods, since it can keep waking a hard drive, and that the code was written with Claude. Set the iPod’s clock first and shut down properly by holding Play/Pause, or the last plays can be lost."
       ],
       features: [
@@ -329,13 +329,13 @@ export default {
       stars: 0,
       license: "GPL-2.0",
       basedOn: "rockbox",
-      blurb: "A modernized Rockbox for the iPod Classic with its own theme, kept as a clean series of commits on top of upstream.",
+      blurb: "A modernized Rockbox for the iPod Classic with its own theme, built so you can see exactly what it changes from official Rockbox.",
       more: [
-        "Each RPod change is its own commit on top of a pinned Rockbox revision, which makes it easy to see exactly what differs from official Rockbox. The download, theme and install steps live on the project’s main page."
+        "Each RPod change is kept separate, on top of one fixed version of official Rockbox, so it’s easy to see exactly what differs. The download, theme and install steps live on the project’s main page."
       ],
       features: [
         "Custom theme for the Classic",
-        "Each change a separate commit over upstream Rockbox"
+        "Every change from official Rockbox kept separate"
       ],
       devices: ["ipod-classic"],
       partial: [],
@@ -365,7 +365,7 @@ export default {
       basedOn: "rockpod",
       blurb: "Rockbox reworked for the Classic and Video, and now the greyscale iPod 4G, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
       more: [
-        "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from analyzed audio, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
+        "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from how your music sounds, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
         "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo isn\u2019t supported yet; its maker says it\u2019s coming.",
         "It has no Rockbox plugins: the viewers are built in and the games are its own. Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. The bundled themes are updated with each release."
       ],
@@ -375,9 +375,9 @@ export default {
         "On the iPod 4G: four greys, with two themes made for its screen",
         "Audiobook and podcast resume",
         "Playback Report with stats and badges",
-        "Playlist Engine from analyzed audio",
+        "Playlist Engine that builds playlists from how your music sounds",
         "Arcade of click-wheel games",
-        "Dock, USB DAC and iAP2 car support"
+        "Works with docks, USB DACs and car stereos"
       ],
       devices: ["ipod-classic", "ipod-video", "ipod-4g"],
       partial: [],
@@ -417,23 +417,23 @@ export default {
       stars: 0,
       license: "GPL, with separately licensed parts",
       basedOn: "podbox",
-      blurb: "A carefully documented PodBox build for the iPod Classic, with credited upstream fixes, the Scrim theme, per-book audiobook resume and a regression test suite.",
+      blurb: "A carefully documented PodBox variant for the iPod Classic, with the Scrim theme and audiobooks that each remember their place. There’s no download: you build it yourself.",
       more: [
-        "RodBox combines Rockbox, PodBox and Rockpod with its own adaptations, and records every step as a numbered checkpoint. PB55, from 15 November 2026, was built, installed and read back on the developer\u2019s own iPod, and passes all 37 USB test scripts.",
-        "It was developed on a flash-modded iPod Classic 7th gen, and its maker promises nothing for other Classics, adapters, headsets or docks. There\u2019s no download: you build it from source, and the `main` branch stays a locked stable reference while new work happens on `community`."
+        "RodBox combines Rockbox, PodBox and Rockpod with its own changes, and its maker writes up every step as a numbered checkpoint. The one called PB55, from 15 November 2026, was built, installed and checked on the developer\u2019s own iPod, and passes all 37 of the project\u2019s USB tests.",
+        "It was developed on a flash-modded iPod Classic 7th gen, and its maker promises nothing for other Classics, adapters, headsets or docks. There\u2019s no ready-made download: you build it from the source code yourself, which takes some programming know-how. The stable version lives on the `main` branch, and new work happens on `community`."
       ],
       features: [
         "PodBox music browsing with artwork rows",
         "Per-book audiobook progress and chapters",
-        "Native Scrim theme",
+        "Scrim theme built in",
         "Single, double and triple-click headset buttons",
-        "Analyze Music Now: on-device acoustic analysis",
+        "Analyze Music Now: studies how your songs sound, on the iPod itself",
         "Storage-mode safeguards and USB fixes",
         "Mac tools for verified copies and library health checks"
       ],
       devices: ["ipod-classic"],
       partial: [],
-      requires: "Rockbox bootloader, and a Rockbox build environment",
+      requires: "Rockbox bootloader, and a computer set up to build Rockbox from source",
       install: [
         "Read `BUILD.md`, `TESTING.md` and `RECOVERY.md` in the repository first.",
         "Back up your settings and audiobook progress.",
@@ -615,8 +615,8 @@ export default {
       suggestedBy: "u/No_Shock_2308",
       blurb: "Apple\u2019s own iPod Classic firmware with new features patched in: a custom equalizer, Play Next and Play Last, album artists and no EU volume cap. It isn\u2019t a Rockbox fork or skin.",
       more: [
-        "RepriseOS starts from Apple\u2019s 2.0.5 firmware and adds to it, so the menus, the database and syncing with Finder or iTunes stay as they were. A modified Rockbox bootloader starts it, and you can still pick Apple\u2019s firmware or Rockbox at power-on. Its makers say the same 2.0.5 file is used on every supported Classic, even one running older Apple firmware, so a 6th or 6.5th gen doesn\u2019t need the SysCFG guide first.",
-        "It\u2019s experimental, and only works on iPods formatted for Windows (FAT32) for now. Dark mode is in progress, and a game SDK is planned."
+        "RepriseOS starts from Apple\u2019s 2.0.5 firmware and adds to it, so the menus, the database and syncing with Finder or iTunes stay as they were. A modified Rockbox bootloader starts it, and you can still pick Apple\u2019s firmware or Rockbox at power-on. Its makers say the same 2.0.5 file is used on every supported Classic, even one running older Apple firmware, so a 6th or 6.5th gen doesn\u2019t need the newer-firmware guide first.",
+        "It\u2019s experimental, and only works on iPods formatted for Windows (FAT32) for now. Dark mode is in progress, and tools for making games are planned."
       ],
       features: [
         "Custom equalizer",
@@ -715,10 +715,10 @@ export default {
       github: "aurelian-th/ipod-things",
       stars: 4,
       license: "GPL-3.0",
-      blurb: "A modular build of Apple\u2019s iPod Classic 2.0.5 firmware with add-on extensions: native FLAC up to 24-bit/192 kHz, synced lyrics, dark mode and themes, drag-and-drop music sync without iTunes, wired car audio and a few native games.",
+      blurb: "Apple\u2019s iPod Classic firmware with features you switch on as add-ons: FLAC playback (up to 24-bit/192 kHz), synced lyrics, dark mode and themes, drag-and-drop music without iTunes, wired car audio and a few games.",
       more: [
         "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS, and uses their `/Revola/` folder layout for now.",
-        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (iAP1 and iAP2 over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
+        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (for car stereos, over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
         "It only works on iPods formatted for Windows (FAT32), not Mac-formatted ones. On a 6th gen (80 GB or thick 160 GB) the remote and headset microphone still don\u2019t work, because that board lacks the chip for them. The repository doesn\u2019t include Apple\u2019s firmware: you supply your own `iPod_38.2.0.5.ipsw`. Most extensions are marked beta."
       ],
       features: [
@@ -726,7 +726,7 @@ export default {
         "Synced and embedded lyrics",
         "Dark mode, accent colours and themes",
         "Drag-and-drop music sync without iTunes",
-        "Wired USB car audio (iAP1/iAP2)",
+        "Wired USB car audio",
         "Boots Apple\u2019s firmware or Rockbox too"
       ],
       devices: ["ipod-classic"],
@@ -768,7 +768,7 @@ export default {
       suggestedBy: "u/Lord_Voltan",
       blurb: "A guide to running Apple\u2019s newer 7th gen firmware (2.0.2 to 2.0.5) on a 6th or 6.5th gen Classic board. The point is to lift the 128 GB limit, so bigger flash mods work on Apple\u2019s firmware.",
       more: [
-        "The 6th gen Classic is stuck on firmware 1.1.2 and the 6.5th gen on 2.0.1, and both only see 128 GB. The guide edits the iPod\u2019s SysCFG (its serial, hardware version and firmware ID) so iTunes accepts a newer firmware. 2.0.2 is the main target and feels like 2.0.1; 2.0.4 is the one to pick for Rockbox dual boot.",
+        "The 6th gen Classic is stuck on firmware 1.1.2 and the 6.5th gen on 2.0.1, and both only see 128 GB. The guide edits the iPod\u2019s SysCFG, a hidden settings area that holds its serial number, hardware version and firmware ID, so iTunes accepts a newer firmware. 2.0.2 is the main target and feels like 2.0.1; 2.0.4 is the one to pick for Rockbox dual boot.",
         "It erases the iPod, and a wrong SysCFG edit can leave it half bricked. Back up the original SysCFG first: that backup is the way back. On a 6th gen, the remote and headset microphone don\u2019t work on the newer firmware. If you sell a modded iPod, say so.",
         "You don\u2019t need this guide to run RepriseOS: its makers say the installer handles 6th and 6.5th gen boards without it."
       ],
@@ -808,19 +808,19 @@ export default {
       github: "CUB3D/ipod_sun",
       stars: 97,
       license: "GPL-3.0",
-      blurb: "Code execution on the iPod nano 6th and 7th generation, which Rockbox has never reached. It builds a patched Apple firmware you flash over DFU.",
+      blurb: "A developer tool that gets custom code running on the iPod nano 6th and 7th generation, the two nanos Rockbox has never reached. It’s a way in for developers, not a music player.",
       more: [
-        "ipod_sun chains two bugs: swapping the firmware’s disk and osos sections skips a signature check, and a malformed font triggers a stack overflow. The result adds a SCSI command that reads and writes memory and runs code.",
-        "This is a tool for developers, not a player firmware. A bad payload can permanently brick the iPod, and some units will not enter DFU with a worn battery."
+        "ipod_sun uses two bugs in Apple’s firmware to get past the check that normally blocks modified software. It builds a patched copy of Apple’s firmware, which you load onto the nano in DFU (recovery) mode. After that, a computer can read and change the nano’s memory and run its own code over USB.",
+        "This is a tool for developers, not a player firmware. Running the wrong code can permanently brick the iPod, and some nanos won’t go into DFU mode with a worn battery."
       ],
       features: [
-        "Custom SCSI command for memory read, write and execute",
-        "Bootrom dumper and firmware decrypter",
-        "Targets nano 6G and the mid-2015 nano 7G"
+        "Lets a computer read and write the nano’s memory and run code over USB",
+        "Tools to copy the nano’s boot code and decrypt Apple’s firmware",
+        "For the nano 6th gen and the mid-2015 nano 7th gen"
       ],
       devices: ["ipod-nano-6g", "ipod-nano-7g"],
       partial: [],
-      requires: "Rust, Python with pyfatfs and fonttools, arm-none-eabi-gcc",
+      requires: "Developer tools on your computer: Rust, Python (with pyfatfs and fonttools) and the arm-none-eabi-gcc compiler",
       install: [
         "Install the Python packages `pyfatfs` and `fonttools`, plus `arm-none-eabi-gcc`.",
         "Build the patched firmware with `cargo r --release -- --device=nano7-refresh`.",
@@ -848,13 +848,13 @@ export default {
       github: null,
       stars: null,
       license: "GPL-2.0",
-      blurb: "The project that first ran a Linux kernel on an iPod, with the Podzilla menu shell and its modules. No longer developed; listed for collectors.",
+      blurb: "The project that first got Linux running on an iPod, with its own menus (called Podzilla) and add-ons for them. No longer developed; listed for collectors.",
       more: [
-        "iPodLinux used Loader2 to choose between Apple’s firmware and Linux at power-on. Use a spare iPod: the installer repartitions the drive and can leave it needing a restore."
+        "A small boot menu, Loader2, lets you choose between Apple’s firmware and Linux at power-on. Use a spare iPod: the installer rearranges the drive and can leave it needing a restore."
       ],
       features: [
-        "Podzilla menu shell with games and tools",
-        "Loader2 dual boot"
+        "Podzilla menus with games and tools",
+        "Choose Apple’s firmware or Linux at power-on"
       ],
       devices: ["ipod-3g", "ipod-4g", "ipod-photo", "ipod-mini"],
       partial: ["ipod-nano-1g", "ipod-video"],
@@ -898,7 +898,7 @@ export default {
       blurb: "Apple’s own sync. On a Mac, Finder syncs an iPod from the Music app. On Windows, iTunes still handles click-wheel iPods.",
       more: [
         "If a recent iTunes for Windows won’t see your iPod, try iTunes 12.10.11, the last version for Windows 7 and 8.1 and still offered by Apple. People report fewer connection problems with the 12.10 releases (u/Lord_Voltan had luck with 12.10.2, which Apple no longer offers; avoid unofficial download mirrors). On an older Mac, Apple still offers iTunes 12.8.3.",
-        "It’s the baseline every other app here is measured against: it writes the iPod’s own database, so the stock firmware sees everything. It only syncs from one library per computer, and it converts nothing it can’t play, so FLAC has to be converted first."
+        "It’s the baseline every other app here is measured against: music it syncs always shows up in Apple’s firmware. It only syncs from one library per computer, and it won’t convert formats it can’t play, so FLAC has to be converted first."
       ],
       features: [
         "Syncs music, podcasts, audiobooks, photos and video",
@@ -934,7 +934,7 @@ export default {
       license: "GPL-3.0-or-later",
       blurb: "A free, open source iTunes replacement for every platform. It syncs music, edits playlists and tags, and shows you every change before it writes to the iPod.",
       more: [
-        "iOpenPod converts audio and video during sync, so FLAC libraries work on stock firmware. It also installs click-wheel games, syncs podcasts, scrobbles, and backs up and restores the whole iPod. It’s under active development, and the team is reverse engineering parts of the iPod firmware as it goes."
+        "iOpenPod converts audio and video during sync, so FLAC libraries work on stock firmware. It also installs click-wheel games, syncs podcasts, sends your plays to Last.fm or ListenBrainz, and backs up and restores the whole iPod. It’s under active development, and the team is still working out how parts of the iPod’s software behave as it goes."
       ],
       features: [
         "Review changes before every sync",
@@ -1041,7 +1041,7 @@ export default {
       github: "reupen/ipod_manager",
       stars: null,
       license: "LGPL",
-      blurb: "The foobar2000 component (foo_dop) that turns the player into a full iPod manager, with on-the-fly conversion and smart playlists.",
+      blurb: "An add-on (foo_dop) for foobar2000, the Windows music player, that turns it into a full iPod manager. It converts music as it sends it, and does smart playlists.",
       more: [
         "It hasn’t had a release since 2020, but it still works with click-wheel iPods and foobar2000 1.4 or later. It’s a good match for big lossless libraries: it converts as it sends, and leaves your originals alone."
       ],
@@ -1147,9 +1147,9 @@ export default {
       github: null,
       stars: null,
       license: "GPL-2.0",
-      blurb: "GNOME’s music player, which reads and writes the iPod database through libgpod. iPods appear in the sidebar as soon as you plug them in.",
+      blurb: "The music player that comes with many Linux desktops. Plug in an iPod and it shows up in the sidebar, ready for you to drag music across.",
       more: [
-        "libgpod can’t sign the database on the nano 6th and 7th generation, so those models won’t sync. For everything older, it’s the simplest option on Linux."
+        "It doesn’t work with the nano 6th and 7th generation: those two need their music list signed in a way Rhythmbox can’t do, so they won’t sync. For every older iPod, it’s the simplest option on Linux."
       ],
       features: [
         "iPod shows up as a device in the sidebar",
@@ -1455,7 +1455,7 @@ export default {
       maker: "deandromi",
       url: "https://github.com/deandromi/Helikon-OS",
       blurb: "A new bootloader and firmware for the iPod Classic 6G and 7G, written from scratch rather than forked from Rockbox.",
-      more: "It aims for native HFS+ with no FAT step, better battery life and memory use than Rockbox on HFS+, Rockbox skin support, protection against file corruption, and a desktop companion for tagging, scrobbling and installs. An alpha with the bootloader and HFS+ support comes first. GPL-2.0, no release yet."
+      more: "It aims to work on Mac-formatted iPods directly, with no reformatting for Windows, and to beat Rockbox on battery life and memory use there. Also planned: Rockbox theme support, protection against file corruption, and a desktop app for tagging, scrobbling and installs. An early alpha with the bootloader and Mac-format support comes first. It’s open source (GPL-2.0), with no release yet."
     },
     {
       id: "sprout-pi",
@@ -1463,7 +1463,7 @@ export default {
       name: "Sprout Pi",
       maker: "Sprout Pi",
       url: "https://www.techspot.com/news/114210-new-mod-brings-apple-classic-ipods-2026-bluetooth.html",
-      blurb: "An RP2350 board that adds Bluetooth, Wi-Fi, USB-C and Spotify to older iPods.",
+      blurb: "A small add-on board (built on the RP2350 chip) that adds Bluetooth, Wi-Fi, USB-C and Spotify to older iPods.",
       more: "Press coverage describes a reversible mod with no soldering. There is no release yet, only a sign-up for updates."
     }
   ]
