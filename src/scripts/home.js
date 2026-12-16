@@ -65,10 +65,10 @@ function apply() {
     ? `${flavors(shown)} on the shelves`
     : shown ? `${flavors(shown)} for your ${tile.dataset.name}` : `No flavors yet for your ${tile.dataset.name}`;
   $("result-note").textContent = !tile
-    ? "Every firmware in the shop. Pick your iPod above to see only what runs on it."
+    ? "Everything on the shelves. Pick your iPod above to see only what runs on it."
     : tile.hasAttribute("data-tools") && shown
       ? "These are developer tools, not players. No player firmware runs on this model yet."
-      : "Everything on this page now shows what fits. Your choice is remembered next time.";
+      : "Now showing only what fits. Your pick is remembered for next time.";
   $("empty").hidden = shown > 0;
   // The house special steps aside for an iPod it doesn't run on.
   const pick = $("special");
@@ -97,8 +97,8 @@ async function reports(tile) {
   if (!result || device !== (state.device === "all" ? null : state.device)) return; // failed, or the choice changed meanwhile
   if (!device || tile.hasAttribute("data-tools") || !result.shown || !result.silent) return;
   nudge.textContent = result.silent === result.shown
-    ? `Nobody has said yet how any of these run on the ${tile.dataset.short}. Installed one? Open it and tell the next person how it went.`
-    : `${result.silent} of these ${result.shown} have no reports for the ${tile.dataset.short} yet. Installed one? Open it and tell the next person how it went.`;
+    ? `No reports yet for any of these on the ${tile.dataset.short}. Installed one? Open it and say how it went.`
+    : `${result.silent} of these ${result.shown} have no reports for the ${tile.dataset.short} yet. Installed one? Open it and say how it went.`;
   nudge.hidden = false;
 }
 

@@ -116,7 +116,7 @@ const searchable = [
         <div class="result-head">
           <div>
             <h2 id="result-title">{firmwares.length} flavors on the shelves</h2>
-            <p><span id="result-note">Every firmware in the shop. Pick your iPod above to see only what runs on it.</span> <a class="follow-link" id="follow-link" href={href("/releases/")} data-base={href("/releases/")}>See what's new →</a></p>
+            <p><span id="result-note">Everything on the shelves. Pick your iPod above to see only what runs on it.</span> <a class="follow-link" id="follow-link" href={href("/releases/")} data-base={href("/releases/")}>See what's new →</a></p>
             <p class="report-nudge" id="report-nudge" hidden></p>
           </div>
           <ul class="legend" aria-label="What the stickers and colors mean">
@@ -139,7 +139,7 @@ const searchable = [
             <span class="control-label">Order</span>
             <span class="select">
               <select class="field" id="order">
-                <option value="shelf">Shop’s picks first</option>
+                <option value="shelf">Featured first</option>
                 <option value="name">A–Z</option>
                 <option value="stars">Most starred</option>
                 <option value="updated">Recently updated</option>
@@ -152,7 +152,7 @@ const searchable = [
           {shelf.map((item, i) => <div data-slot style="display: contents" data-shelf={i}><ListingCard item={item} /></div>)}
         </div>
         <p class="empty" id="empty" hidden>Nothing on this shelf runs on this iPod yet. A <a href={href("/apps/")}>library app</a> can still manage its music without iTunes. Know something that belongs here? <a href={href("/suggest/?kind=firmware")} id="empty-suggest">Suggest it</a>.</p>
-        <p class="aside-note">Missing a firmware? <a href={href("/suggest/?kind=firmware")}>Suggest a listing</a> and you can be credited when it goes up.</p>
+        <p class="aside-note">Missing a firmware? <a href={href("/suggest/?kind=firmware")}>Suggest it</a> and get credited when it goes up.</p>
         <p><a class="more-link" href={href("/compatibility/")}>See the full compatibility table →</a></p>
       </section>
 

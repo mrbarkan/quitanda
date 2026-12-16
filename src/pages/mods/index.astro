@@ -15,7 +15,7 @@ const coming = watchlist.filter((w) => w.kind === "mod");
     <header class="intro">
       <h1>Hardware mods</h1>
       <p>Parts you fit inside the iPod, and a few that plug into it. Each listing says which iPods it fits, how hard the job is, and what changes for the firmware you run.</p>
-      <p>Know a mod that's missing, or another way to do one of these? <a href={href("/suggest/?kind=mod")}>Suggest it</a> and you can be credited when it goes in.</p>
+      <p>Know a mod that's missing, or another way to do one of these? <a href={href("/suggest/?kind=mod")}>Suggest it</a> and get credited when it goes in.</p>
       <nav class="jump" aria-label="Kinds of mod">
         {kinds.map((k) => <a href={`#kind-${k.toLowerCase()}`}>{k}</a>)}
       </nav>
@@ -31,7 +31,7 @@ const coming = watchlist.filter((w) => w.kind === "mod");
                 <p class="kicker">{m.maker}</p>
                 <h3 class="card-title"><a href={`#${m.id}`}>{m.name}</a></h3>
                 <p class="blurb" set:html={fmt(m.blurb)} />
-                {m.community && <p class="aside-note">Added from a community suggestion and not checked by Quitanda yet.</p>}
+                {m.community && <p class="aside-note">Added from a community suggestion. Nothing here is hand-checked yet.</p>}
                 {(m.more || []).map((p) => <p set:html={fmt(p)} />)}
                 {(m.links || []).length > 0 && (
                   <div class="item-actions">
