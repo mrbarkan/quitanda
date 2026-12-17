@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "repos": {
     "rockpod": {
       "stars": 290,
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 578,
+      "stars": 579,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -51,11 +51,11 @@
       "updated": "2026-12-02"
     },
     "clickwheel-games": {
-      "stars": 1089,
+      "stars": 1090,
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 157,
+      "stars": 158,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -65,8 +65,8 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 132,
-      "updated": "2026-12-14"
+      "stars": 139,
+      "updated": "2026-12-16"
     },
     "spielbox": {
       "stars": 3,
