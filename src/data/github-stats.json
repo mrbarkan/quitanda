@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "repos": {
     "rockpod": {
       "stars": 290,
@@ -15,7 +15,7 @@
       "updated": "2026-10-28"
     },
     "podbox": {
-      "stars": 94,
+      "stars": 95,
       "updated": "2026-12-13"
     },
     "rodbox": {
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 579,
+      "stars": 582,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -38,13 +38,13 @@
     },
     "cratedigger": {
       "stars": 3,
-      "updated": "2026-11-18",
-      "version": "2.3.4"
+      "updated": "2026-12-17",
+      "version": "2.4.0"
     },
     "rockwheel": {
-      "stars": 100,
-      "updated": "2026-12-02",
-      "version": "2.2.1"
+      "stars": 103,
+      "updated": "2026-12-18",
+      "version": "3.0.0"
     },
     "prokbox5g": {
       "stars": 11,
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 158,
+      "stars": 161,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 139,
+      "stars": 143,
       "updated": "2026-12-16"
     },
     "spielbox": {
@@ -118,6 +118,16 @@
       "id": "pixo-plus",
       "version": "1.3.1",
       "date": "2026-12-14"
+    },
+    {
+      "id": "rockwheel",
+      "version": "3.0.0",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "cratedigger",
+      "version": "2.4.0",
+      "date": "2026-12-17"
     }
   ]
 }
