@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "repos": {
     "rockpod": {
       "stars": 291,
@@ -15,8 +15,8 @@
       "updated": "2026-10-28"
     },
     "podbox": {
-      "stars": 98,
-      "updated": "2026-12-13"
+      "stars": 99,
+      "updated": "2026-12-19"
     },
     "rodbox": {
       "stars": 0,
@@ -27,12 +27,12 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 586,
+      "stars": 587,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
     "foo-dop": {
-      "stars": 113,
+      "stars": 114,
       "updated": "2020-02-02",
       "version": "0.7.2"
     },
@@ -42,7 +42,7 @@
       "version": "2.4.0"
     },
     "rockwheel": {
-      "stars": 114,
+      "stars": 118,
       "updated": "2026-12-18",
       "version": "3.0.0"
     },
@@ -51,7 +51,7 @@
       "updated": "2026-12-02"
     },
     "clickwheel-games": {
-      "stars": 1090,
+      "stars": 1092,
       "updated": "2025-10-03"
     },
     "repriseos": {
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 144,
+      "stars": 148,
       "updated": "2026-12-16"
     },
     "spielbox": {
