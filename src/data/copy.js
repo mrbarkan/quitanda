@@ -84,6 +84,19 @@ export const COPY = {
     screen: ["No page here", "Check the address", "or head back"],
   },
 
+  // ---------- the "see it on your iPod" page ----------
+  preview: {
+    headline: "See it on",
+    headlineScript: "yours.",
+    intro: "Pick your iPod, then a firmware. Every picture is a real screen from the maker, never a drawing of one, and the iPods keep their true sizes.",
+    pickerTitle: "Which iPod?",
+    // The line under the big iPod.
+    wheelHint: "Turn the wheel or press ⏮ ⏭ for more screens",
+    // Links to this page from the home page and the listings.
+    homeLink: "See how they look on it →",
+    listingLink: "See it on your iPod",
+  },
+
   // ---------- the compare page, and the "Compare" buttons on listings ----------
   compare: {
     // Same two-part headline as the home page: chunky letters, then script.

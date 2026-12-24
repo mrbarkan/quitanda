@@ -1,0 +1,83 @@
+---
+// Pick an iPod, see each firmware's real screens on it. The pictures and the
+// iPods' measurements are in src/data/previews.js; the page script draws them.
+import Base from "../../layouts/Base.astro";
+import IpodShape from "../../components/IpodShape.astro";
+import { devices, href } from "../../lib/catalog.js";
+import { previewDevices, previewData, previewCount } from "../../lib/previews.js";
+import { COPY } from "../../data/copy.js";
+const C = COPY.preview;
+const others = devices.filter((d) => !previewDevices.includes(d));
+const json = JSON.stringify({ ...previewData, names: Object.fromEntries(devices.map((d) => [d.id, d.name])) }).replace(/</g, "\\u003c");
+---
+<Base title="See it on your iPod" description="Pick your iPod and see real screens from Rockbox, PodBox, Rockpod and more, at that iPod’s own screen size." section="">
+  <main class="wrap page pv-page" id="preview">
+    <header class="intro">
+      <h1>{C.headline} <em>{C.headlineScript}</em></h1>
+      <p>{C.intro}</p>
+    </header>
+
+    <section class="picker pv-picker" aria-labelledby="pv-pick">
+      <div class="picker-head"><h2 id="pv-pick">{C.pickerTitle}</h2></div>
+      <div class="picker-row" id="pv-devices">
+        {previewDevices.map((d) => (
+          <button type="button" class="ipod-tile" data-device={d.id} aria-pressed="false">
+            <IpodShape look={d.look} />
+            <strong>{d.short}</strong>
+            <span class="count">{previewCount(d.id)} to see</span>
+          </button>
+        ))}
+      </div>
+    </section>
+    <p class="pv-note" id="pv-note" role="status" hidden></p>
+    <noscript><p>This page needs JavaScript to draw the iPods. The same pictures are on each <a href={href("/")}>firmware’s own page</a>.</p></noscript>
+
+    <div class="pv" id="pv" hidden>
+      <section class="pv-stage" aria-label="The iPod">
+        <div class="pv-ipod" id="pv-big">
+          <div class="pv-screen"><img id="pv-img" alt="" /></div>
+          <div class="pv-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="pv-wheel" id="pv-wheel">
+            <button type="button" class="pv-menu" data-go="first" aria-label="Back to the first screen">MENU</button>
+            <button type="button" class="pv-prev" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 0h2.5v12H2zM13 0v12L5 6zM22 0v12l-8-6z" /></svg></button>
+            <button type="button" class="pv-next" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M22 0h-2.5v12H22zM11 0v12l8-6zM2 0v12l8-6z" /></svg></button>
+            <svg class="pv-play" viewBox="0 0 24 12" aria-hidden="true"><path d="M3 0v12l8-6zM14 0h2.5v12H14zM18.5 0H21v12h-2.5z" /></svg>
+            <button type="button" class="pv-hub" data-go="1" tabindex="-1" aria-hidden="true"></button>
+          </div>
+        </div>
+        <p class="pv-caption" aria-live="polite"><strong id="pv-caption"></strong> <span id="pv-count"></span></p>
+        <div class="pv-finishes" id="pv-finishes" role="group" aria-label="Color of the iPod"></div>
+        <p class="pv-hint">{C.wheelHint}</p>
+      </section>
+
+      <section class="pv-info" aria-label="The firmware">
+        <div class="pv-top"><p class="kicker" id="pv-maker"></p><span class="pill" id="pv-status"></span></div>
+        <h2 id="pv-name"></h2>
+        <p class="pv-blurb" id="pv-blurb"></p>
+        <div class="pv-shots" id="pv-shots" role="group" aria-label="Screens"></div>
+        <div class="pv-actions">
+          <a class="btn" id="pv-go" href={href("/")}></a>
+          <a class="more-link" id="pv-themes" href={href("/themes/")}>Themes change this look →</a>
+        </div>
+        <p class="aside-note" id="pv-source"></p>
+      </section>
+
+      <section class="pv-lineup" aria-labelledby="pv-lineup-title">
+        <h2 id="pv-lineup-title"></h2>
+        <div class="pv-row" id="pv-row"></div>
+      </section>
+
+      <div class="pv-missing" id="pv-missing" hidden>
+        <p id="pv-missing-text"></p>
+        <div class="chips" id="pv-missing-list"></div>
+      </div>
+    </div>
+
+    {others.length > 0 && <p class="aside-note">Not here: {others.map((d) => d.short).join(", ")}. No firmware on the shelves has a screen to show for them yet.</p>}
+    <script type="application/json" id="pv-data" set:html={json} />
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/preview.js";
+</script>

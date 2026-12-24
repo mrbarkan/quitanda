@@ -77,6 +77,10 @@ function apply() {
   const follow = $("follow-link");
   follow.href = tile ? `${follow.dataset.base}?ipod=${state.device}` : follow.dataset.base;
   follow.textContent = tile ? `New releases for your ${tile.dataset.short} →` : "See what's new →";
+  // "See how they look on it" shows for the iPods the preview page can draw.
+  const look = $("preview-link");
+  look.hidden = !tile || !look.dataset.fits.split(" ").includes(state.device);
+  look.href = tile ? `${look.dataset.base}?ipod=${state.device}` : look.dataset.base;
   reports(tile);
   // The empty shelf's "Suggest it" link opens the form with this iPod ticked.
   const suggest = $("empty-suggest");

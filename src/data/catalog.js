@@ -363,10 +363,10 @@ export default {
       stars: 67,
       license: "GPL-2.0",
       basedOn: "rockpod",
-      blurb: "Rockbox reworked for the Classic and Video, and now the greyscale iPod 4G, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
+      blurb: "Rockbox reworked for the Classic and Video, and now the iPod 4G, Photo and first mini, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
       more: [
         "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from how your music sounds, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
-        "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo isn\u2019t supported yet; its maker says it\u2019s coming.",
+        "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo and the first-generation mini have joined since, each with Scrim and iClassic themes drawn for its screen. The second-generation mini isn\u2019t supported.",
         "It has no Rockbox plugins: the viewers are built in and the games are its own. Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. The bundled themes are updated with each release."
       ],
       features: [
@@ -379,8 +379,8 @@ export default {
         "Arcade of click-wheel games",
         "Works with docks, USB DACs and car stereos"
       ],
-      devices: ["ipod-classic", "ipod-video", "ipod-4g"],
-      partial: [],
+      devices: ["ipod-classic", "ipod-video", "ipod-4g", "ipod-photo"],
+      partial: ["ipod-mini"],
       requires: "Rockbox bootloader, for a first install",
       install: [
         "If the iPod has never run Rockbox, install the Rockbox bootloader first.",
@@ -393,6 +393,8 @@ export default {
         { label: "iPod Classic 6G / 7G", file: "rockbox-ipod6g.zip", device: "ipod-classic" },
         { label: "iPod Video 5G / 5.5G", file: "rockbox-ipodvideo-5g.zip", device: "ipod-video" },
         { label: "iPod 4th gen (greyscale)", file: "rockbox-ipod4g.zip", device: "ipod-4g" },
+        { label: "iPod Photo / Color", file: "rockbox-ipodcolor.zip", device: "ipod-photo" },
+        { label: "iPod mini, 1st gen only", file: "rockbox-ipodmini1g.zip", device: "ipod-mini" },
         { label: "PodBox bootloader (Classic and Video)", file: "podbox-bootloader.zip" }
       ],
       links: [

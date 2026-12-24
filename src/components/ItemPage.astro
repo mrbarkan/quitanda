@@ -8,6 +8,8 @@ import Sticker from "./Sticker.astro";
 import CompareToggle from "./CompareToggle.astro";
 import { byId, builtOn, deviceById, devices, categoryById, themeTargets, fmt, plain, fmtDate, isNumbered, href, suggestedBy, contributorSlug } from "../lib/catalog.js";
 import { countClick, CLICK } from "../lib/analytics.js";
+import { hasPreview } from "../lib/previews.js";
+import { COPY } from "../data/copy.js";
 
 const { item } = Astro.props;
 const isApp = item.type === "app";
@@ -66,6 +68,7 @@ const getTitle = `Get ${item.name}${isNumbered(item.version) ? " " + item.versio
             {meta && <span>{meta}</span>}
           </div>
           <p class="item-blurb" set:html={fmt(item.blurb)} />
+          {!isApp && hasPreview(item.id) && <a class="btn btn-quiet see-it" href={href(`/preview/?fw=${item.id}`)}>{COPY.preview.listingLink}<span aria-hidden="true">→</span></a>}
           {item.community && <p class="aside-note community-note">Added from a community suggestion. Nothing here is hand-checked yet, so read the project’s own page before you install anything. <a href={href(`/suggest/?fix=${item.id}`)}>Spotted a problem?</a></p>}
           {(runs.length > 0 || partial.length > 0) && (
             <div class="fit-banner" id="fit" hidden>

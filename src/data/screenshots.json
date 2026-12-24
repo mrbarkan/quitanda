@@ -154,6 +154,27 @@
       "w": 1280,
       "h": 640,
       "pixel": false
+    },
+    {
+      "src": "previews/rpod/320-menu.png",
+      "alt": "Main menu",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/rpod/320-albums.png",
+      "alt": "An artist’s albums",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/rpod/320-playing.png",
+      "alt": "Now Playing",
+      "w": 320,
+      "h": 240,
+      "pixel": true
     }
   ],
   "cratedigger": [
@@ -269,6 +290,124 @@
     {
       "src": "screenshots/prokbox5g/4.png",
       "alt": "Videos, with posters from your films",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    }
+  ],
+  "rockbox": [
+    {
+      "src": "previews/rockbox/320-menu.png",
+      "alt": "Main menu",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/rockbox/320-files.png",
+      "alt": "Browsing an album’s files",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/rockbox/320-covers.png",
+      "alt": "PictureFlow, its Cover Flow",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/rockbox/320-equalizer.png",
+      "alt": "Equalizer",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    }
+  ],
+  "spun": [
+    {
+      "src": "previews/spun/320-year.png",
+      "alt": "Your year, first card",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/spun/320-artist.png",
+      "alt": "Your top artist",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/spun/320-albums.png",
+      "alt": "Top albums",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/spun/320-clock.png",
+      "alt": "Listening clock",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/spun/320-bold.png",
+      "alt": "First card, Bold theme",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/spun/320-poster.png",
+      "alt": "First card, Poster theme",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    }
+  ],
+  "revisionos": [
+    {
+      "src": "previews/revisionos/320-settings.png",
+      "alt": "Settings",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/revisionos/320-playing.png",
+      "alt": "Now Playing, in Dark Mode",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/revisionos/320-covers.png",
+      "alt": "Cover Flow with Ambient Art",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/revisionos/320-dark.png",
+      "alt": "Appearance, in Dark Mode",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/revisionos/320-artists.png",
+      "alt": "Album artists, red accent color",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "previews/revisionos/320-stats.png",
+      "alt": "Year in Review",
       "w": 320,
       "h": 240,
       "pixel": true
