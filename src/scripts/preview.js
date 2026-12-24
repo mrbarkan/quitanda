@@ -21,6 +21,9 @@ const params = new URLSearchParams(location.search);
 const asked = params.get("ipod");
 const saved = asked || store.get();
 const state = { device: ids.includes(saved) ? saved : null, fw: params.get("fw"), shot: 0, finish: {} };
+// An iPod named in the link counts as picked, as it does on the home page, so
+// the listing offers the right file.
+if (ids.includes(asked)) store.set(asked);
 const wantedFw = data.firmwares[state.fw] ? state.fw : null;
 
 // Someone arriving from a listing wants that firmware, so if their iPod has no
@@ -35,6 +38,9 @@ if (wantedFw && !(state.device && lookOf(state.device, wantedFw))) {
   note(`No firmware has a real screen to show for the ${data.names[saved]} yet. Here’s another iPod instead.`);
 }
 state.device ||= ids.includes("ipod-classic") ? "ipod-classic" : ids[0];
+// An iPod the page chose by itself stays out of the address, or a reload would
+// take it for the visitor's own pick.
+let picked = state.device === saved;
 
 function note(text) {
   $("pv-note").textContent = text;
@@ -128,7 +134,7 @@ function drawFirmware() {
     })
   );
   show(state.shot);
-  const query = new URLSearchParams({ ipod: state.device, fw: state.fw });
+  const query = new URLSearchParams(picked ? { ipod: state.device, fw: state.fw } : { fw: state.fw });
   history.replaceState(null, "", `${location.pathname}?${query}`);
 }
 
@@ -148,6 +154,7 @@ document.querySelectorAll("#pv-devices [data-device]").forEach((t) =>
   t.addEventListener("click", () => {
     state.device = t.dataset.device;
     state.shot = 0;
+    picked = true;
     store.set(state.device);
     note("");
     drawDevice();
