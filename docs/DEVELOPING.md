@@ -100,6 +100,15 @@ Signed-in visitors suggest listings at `/suggest/`: something new (name, link, w
 
 Put the pictures in `public/screenshots/<listing id>/` and list them in `src/data/screenshots.json` with their size and a short caption. Set `"pixel": true` for an iPod screen capture (320×240) so it's shown sharp at its real pixels. The first picture becomes the card thumbnail.
 
+## See it on your iPod
+
+`/preview/` draws the chosen iPod with a firmware's real screens on it. A link such as `/preview/?ipod=ipod-4g&fw=podbox` opens one view, and a listing gets a "See it on your iPod" button once it has a picture there.
+
+- `src/data/previews.js` says which pictures belong to which firmware on which iPods, and where they came from. Only add real screens, shared by the project, at that iPod's own screen size. A firmware without one is listed below the lineup as having none.
+- The pictures live in `public/previews/<listing id>/`. Screens 220 pixels wide or smaller are saved three times as large with hard edges, so they stay sharp.
+- `BODIES` in the same file holds each iPod's measurements in millimeters and its colors.
+- The build stops if a picture is set for an iPod the catalog doesn't list for that firmware.
+
 ## Write a blog post
 
 Add a file to `src/content/blog/` named `YYYY-MM-DD-your-title.md`:

@@ -5,6 +5,7 @@ import Badge from "../components/Badge.astro";
 import ListingCard from "../components/ListingCard.astro";
 import { posts } from "../lib/blog.js";
 import { COPY } from "../data/copy.js";
+import { previewDevices } from "../lib/previews.js";
 import { releaseName } from "../lib/releases.js";
 import {
   firmwares, apps, mods, devices, categories, families, watchlist, latest, recentChanges, updatedOn,
@@ -12,6 +13,7 @@ import {
 } from "../lib/catalog.js";
 
 const C = COPY.home;
+const C2 = COPY.preview;
 // The key above the shelves: the same sticker shapes the listings wear.
 const KEY = [["stable", "round", "green"], ["beta", "lemon", "lemon"], ["experimental", "burst", "tomato"], ["archived", "arch", "kraft"]];
 const shelf = [...firmwares].sort(byShelf);
@@ -116,7 +118,7 @@ const searchable = [
         <div class="result-head">
           <div>
             <h2 id="result-title">{firmwares.length} flavors on the shelves</h2>
-            <p><span id="result-note">Everything on the shelves. Pick your iPod above to see only what runs on it.</span> <a class="follow-link" id="follow-link" href={href("/releases/")} data-base={href("/releases/")}>See what's new →</a></p>
+            <p><span id="result-note">Everything on the shelves. Pick your iPod above to see only what runs on it.</span> <a class="follow-link" id="follow-link" href={href("/releases/")} data-base={href("/releases/")}>See what's new →</a> <a class="follow-link" id="preview-link" href={href("/preview/")} data-base={href("/preview/")} data-fits={previewDevices.map((d) => d.id).join(" ")}>{C2.homeLink}</a></p>
             <p class="report-nudge" id="report-nudge" hidden></p>
           </div>
           <ul class="legend" aria-label="What the stickers and colors mean">
