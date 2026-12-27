@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "repos": {
     "rockpod": {
-      "stars": 296,
+      "stars": 298,
       "updated": "2026-08-01",
       "version": "5.5"
     },
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 599,
+      "stars": 601,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -42,20 +42,20 @@
       "version": "2.4.0"
     },
     "rockwheel": {
-      "stars": 138,
-      "updated": "2026-12-25",
-      "version": "3.0.2"
+      "stars": 141,
+      "updated": "2026-12-26",
+      "version": "3.1.0"
     },
     "prokbox5g": {
       "stars": 12,
       "updated": "2026-12-02"
     },
     "clickwheel-games": {
-      "stars": 1096,
+      "stars": 1097,
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 162,
+      "stars": 165,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -138,6 +138,11 @@
       "id": "rockwheel",
       "version": "3.0.2",
       "date": "2026-12-25"
+    },
+    {
+      "id": "rockwheel",
+      "version": "3.1.0",
+      "date": "2026-12-26"
     }
   ]
 }
