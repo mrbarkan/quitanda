@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "repos": {
     "rockpod": {
       "stars": 298,
@@ -15,8 +15,8 @@
       "updated": "2026-10-28"
     },
     "podbox": {
-      "stars": 163,
-      "updated": "2026-12-25"
+      "stars": 162,
+      "updated": "2026-12-28"
     },
     "rodbox": {
       "stars": 0,
@@ -27,7 +27,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 601,
+      "stars": 604,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -42,7 +42,7 @@
       "version": "2.4.0"
     },
     "rockwheel": {
-      "stars": 141,
+      "stars": 144,
       "updated": "2026-12-26",
       "version": "3.1.0"
     },
@@ -55,7 +55,7 @@
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 165,
+      "stars": 168,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -65,7 +65,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 155,
+      "stars": 158,
       "updated": "2026-12-23"
     },
     "spielbox": {
@@ -74,8 +74,8 @@
     },
     "pixo-plus": {
       "stars": 15,
-      "updated": "2026-12-14",
-      "version": "1.3.1"
+      "updated": "2026-12-27",
+      "version": "1.4.0"
     }
   },
   "changes": [
@@ -143,6 +143,11 @@
       "id": "rockwheel",
       "version": "3.1.0",
       "date": "2026-12-26"
+    },
+    {
+      "id": "pixo-plus",
+      "version": "1.4.0",
+      "date": "2026-12-27"
     }
   ]
 }
