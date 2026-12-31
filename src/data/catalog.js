@@ -88,6 +88,7 @@ export default {
   latest: {
     date: "2026-12-31",
     lines: [
+      { label: "Watching", ids: ["skiffle"], suffix: "on the watch list, with no download yet" },
       { label: "Added firmware", ids: ["denpod"] },
       { label: "Updated firmware", ids: ["rockwheel", "podbox", "revisionos", "repriseos", "pixo-plus", "spielbox", "rpod"] },
       { label: "Added firmware", ids: ["spielbox", "pixo-plus", "spun", "revisionos"] },
@@ -1532,6 +1533,14 @@ export default {
 
   /* Projects that cannot be installed yet. Move one into `firmwares` when it ships. */
   watchlist: [
+    {
+      id: "skiffle",
+      name: "Skiffle",
+      maker: "BlackAndBlue95",
+      url: "https://skiffleos.github.io/",
+      blurb: "A new system for the 6th and 7th gen iPod Classic (not the thick 160 GB one), written from scratch. It takes its colors from your album covers and plays FLAC, Opus, videos, podcasts and audiobooks. The site says “Soon”.",
+      more: "Also planned: crossfade, a five-band equalizer, lyrics, eBooks and a yearly look back at your music. Its maker says the installer will keep your old boot loader so you can go back, and that Rockbox users keep their music and playlists but not themes or plugins. There is no download yet."
+    },
     {
       id: "sprout-pi",
       kind: "mod",
