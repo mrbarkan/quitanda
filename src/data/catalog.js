@@ -73,15 +73,15 @@ export default {
     id: "rockwheel",
     since: "2026-12-31",
     until: "2027-01-31",
-    headline: "RockWheel 3.1 plays your videos",
-    text: "It feels like Apple’s own software and still syncs with Finder or iTunes. Version 3.1 came out on 26 December and adds the movies and TV shows you sync. The 3.0 series before it brought Smart Mixes, a Control Center and a look back at your listening year.",
+    headline: "The iPod you remember, kept up to date",
+    text: "RockWheel looks and feels like Apple’s own iPod software, and still syncs with Finder or iTunes. Underneath it’s modern, and it keeps getting better: 3.0 came out on 17 December and 3.1 on 26 December.",
     points: [
-      "Movies, TV shows and music videos on the Video and Classic, with a Continue list",
-      "Now on the iPod Classic too, in beta",
-      "Use the iPod as a sound card for your computer",
-      "Sleep Timer can stop at the end of a chapter"
+      "Apple-style menus, Cover Flow and click wheel feel",
+      "FLAC, lyrics that follow the song and dark themes",
+      "Smart Mixes, a Control Center and your year in music",
+      "One app installs it and brings each update"
     ],
-    shots: ["screenshots/rockwheel/7.png", "screenshots/rockwheel/8.png"],
+    shots: ["screenshots/rockwheel/1.png", "screenshots/rockwheel/9.png"],
     source: { label: "The release, at the source", url: "https://github.com/ssarkisy/RockWheel/releases/tag/v3.1.0" }
   },
 

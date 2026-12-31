@@ -224,7 +224,7 @@
   "rockwheel": [
     {
       "src": "screenshots/rockwheel/1.png",
-      "alt": "Main menu, with the playing album beside it",
+      "alt": "Main menu, with your album covers sliding past beside it",
       "w": 320,
       "h": 240,
       "pixel": true
@@ -274,6 +274,13 @@
     {
       "src": "screenshots/rockwheel/8.png",
       "alt": "Movies with their posters; half dots mark the ones already started",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "screenshots/rockwheel/9.png",
+      "alt": "The Control Center, open over any screen",
       "w": 320,
       "h": 240,
       "pixel": true

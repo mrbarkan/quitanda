@@ -95,6 +95,7 @@ export default [
       ["/screenshots/rockwheel/4.png", "Live Lyrics"],
       ["/screenshots/rockwheel/5.png", "Now Playing, Dieter theme"],
       ["/screenshots/rockwheel/6.png", "Albums, Classic dark theme"],
+      ["/screenshots/rockwheel/9.png", "Control Center"],
       ["/screenshots/rockwheel/7.png", "Videos"],
       ["/screenshots/rockwheel/8.png", "Movies"],
     ],
