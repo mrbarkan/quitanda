@@ -89,7 +89,7 @@ export default {
     date: "2026-12-31",
     lines: [
       { label: "Watching", ids: ["skiffle"], suffix: "on the watch list, with no download yet" },
-      { label: "Added firmware", ids: ["denpod"] },
+      { label: "Added firmware", ids: ["denpod", "rainbos-4g"] },
       { label: "Updated firmware", ids: ["rockwheel", "podbox", "revisionos", "repriseos", "pixo-plus", "spielbox", "rpod"] },
       { label: "Added firmware", ids: ["spielbox", "pixo-plus", "spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
@@ -782,6 +782,60 @@ export default {
         { label: "Recovery and boot keys", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/recovery.md", icon: "docs" },
         { label: "Releases", url: "https://github.com/aurelian-th/ipod-things/releases", icon: "release" },
         { label: "Source", url: "https://github.com/aurelian-th/ipod-things", icon: "source" }
+      ]
+    },
+
+    {
+      id: "rainbos-4g",
+      menu: ["Music", "Up Next", "Lyrics", "Settings"],
+      name: "RainbOS 4G",
+      maker: "The RainbOS project",
+      family: "stock",
+      categories: ["players", "audio"],
+      status: "stable",
+      version: "0.5.0",
+      updated: "2026-12-09",
+      github: "rainbos-ipod/rainbos-4g",
+      stars: 7,
+      license: "GPL-3.0",
+      blurb: "Apple’s own software for the black-and-white iPod 4th gen, with its old bugs fixed and features you pick: gapless playback, album art, lyrics, Up Next and more. You keep syncing the way you always have.",
+      more: [
+        "RainbOS keeps Apple’s 3.1.1 software, so the menus, syncing and playback you know stay the same. Every install fixes Apple’s distorting equalizer presets, very long audiobooks, WAV files that cut off early and shuffle on big libraries (up to 28,000 songs).",
+        "Everything else is optional. Each feature is a small file you tick in the installer, and you can add or remove it later. If one crashes, the iPod names it and leaves it out at the next start. Album covers are turned into small grey pictures ahead of time, so songs start as quickly as before.",
+        "It’s only for the 4th gen with the black-and-white screen, not the Photo or color 4th gen. The project was inspired by RepriseOS, which does something similar for the Classic."
+      ],
+      features: [
+        "Equalizer presets without the distortion, plus a custom one",
+        "Gapless playback",
+        "Album art and lyrics on Now Playing",
+        "Up Next, with Play Next and Play Last",
+        "Browse by album artist",
+        "Chapters for podcasts and audiobooks",
+        "Crossfeed, mono audio and a volume limit",
+        "An installer that saves a copy of your iPod’s software first"
+      ],
+      devices: ["ipod-4g"],
+      partial: [],
+      devicesNote: "Black-and-white screen only. The 4th gen with a color screen isn’t supported.",
+      requires: "Apple’s software 3.1.1 on the iPod, and a Mac (macOS 10.13 or later), Linux or Windows computer",
+      install: [
+        "Back up your music, and update the iPod to Apple’s 3.1.1 if it isn’t on it yet.",
+        "Download the RainbOS iPod Installer. The Mac and Linux apps are in the latest release; the Windows app is a beta, further down the releases list.",
+        "Put the iPod in disk mode: hold Menu and the center button until the Apple logo shows, then hold the center button and Play. Plug it in.",
+        "The app asks for Apple’s `iPod_4.3.1.1.ipsw`. Click Get it from Apple, then come back.",
+        "Tick the features you want and click Install. The app tells you when to eject. On Windows, a Mac-formatted iPod has to be restored first, which erases it."
+      ],
+      wayBack: "Plug the iPod in, open the installer and choose Put back a saved copy. Your music stays. If a feature misbehaves, hold Menu and Play while the iPod starts to run without any of them.",
+      files: [
+        { label: "Mac installer", file: "RainbOS-iPod-Installer-0.6.4-mac-universal.dmg" },
+        { label: "Linux installer", file: "RainbOS-iPod-Installer-0.6.4-linux-x86_64.AppImage" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/rainbos-ipod/rainbos-ipod-installer/releases/latest", icon: "download" },
+        { label: "Install guide", url: "https://github.com/rainbos-ipod/rainbos-ipod-installer#install-rainbos", icon: "install" },
+        { label: "Windows beta", url: "https://github.com/rainbos-ipod/rainbos-ipod-installer/releases", icon: "release" },
+        { label: "All features", url: "https://github.com/rainbos-ipod/rainbos-extensions#use-them", icon: "docs" },
+        { label: "Source", url: "https://github.com/rainbos-ipod/rainbos-4g", icon: "source" }
       ]
     },
 
