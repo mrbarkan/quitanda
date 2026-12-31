@@ -263,6 +263,20 @@
       "w": 320,
       "h": 240,
       "pixel": true
+    },
+    {
+      "src": "screenshots/rockwheel/7.png",
+      "alt": "Videos, with Continue at the top",
+      "w": 320,
+      "h": 240,
+      "pixel": true
+    },
+    {
+      "src": "screenshots/rockwheel/8.png",
+      "alt": "Movies with their posters; half dots mark the ones already started",
+      "w": 320,
+      "h": 240,
+      "pixel": true
     }
   ],
   "prokbox5g": [

@@ -67,33 +67,34 @@
  * November 2026. Check versions and dates before you launch.
  */
 export default {
-  updatedOn: "2026-12-10",
+  updatedOn: "2026-12-31",
 
   special: {
-    id: "podbox",
-    since: "2026-12-04",
-    until: "2027-01-04",
-    headline: "PodBox now runs on the iPod 4G",
-    text: "The Rockbox rework that puts album covers beside every list has reached the 2004 iPod and its greyscale screen. Until now it was for the Classic and Video only.",
+    id: "rockwheel",
+    since: "2026-12-31",
+    until: "2027-01-31",
+    headline: "RockWheel 3.1 plays your videos",
+    text: "It feels like Apple’s own software and still syncs with Finder or iTunes. Version 3.1 came out on 26 December and adds the movies and TV shows you sync. The 3.0 series before it brought Smart Mixes, a Control Center and a look back at your listening year.",
     points: [
-      "Redrawn for the 4G\u2019s 160 \u00d7 128 screen, in four greys",
-      "Two themes made for it come in the zip",
-      "Covers in grey, with three dithering styles"
+      "Movies, TV shows and music videos on the Video and Classic, with a Continue list",
+      "Now on the iPod Classic too, in beta",
+      "Use the iPod as a sound card for your computer",
+      "Sleep Timer can stop at the end of a chapter"
     ],
-    shots: ["screenshots/podbox/4g-1.png", "screenshots/podbox/4g-4.png"],
-    source: { label: "The release, at the source", url: "https://github.com/anthonyfletcher/podbox/releases/tag/latest" }
+    shots: ["screenshots/rockwheel/7.png", "screenshots/rockwheel/8.png"],
+    source: { label: "The release, at the source", url: "https://github.com/ssarkisy/RockWheel/releases/tag/v3.1.0" }
   },
 
   latest: {
-    date: "2026-12-10",
+    date: "2026-12-31",
     lines: [
+      { label: "Updated firmware", ids: ["rockwheel", "podbox", "revisionos", "repriseos", "pixo-plus", "spielbox", "rpod"] },
       { label: "Added firmware", ids: ["spielbox", "pixo-plus", "spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
       { label: "Added library apps", ids: ["clickwheel-games", "handbrake-ipod"] },
       { label: "Added mods", ids: ["bluetooth-adapters"], suffix: "and more storage options" },
       { label: "Added firmware", ids: ["rockwheel", "prokbox5g"] },
       { label: "Added library apps", ids: ["iopenpod", "stonepod", "swinsian", "foo-dop", "copytrans-manager", "musicbee", "rhythmbox", "finder-itunes", "cratedigger"] },
-      { label: "Watching", ids: ["helikon-os"], suffix: "on the watch list, with its launcher and music player beta due this month" },
       { label: "Added firmware", ids: ["podbox", "rodbox", "rockbox", "rockpod", "rockpod-apple2026", "rpod", "ipod-sun", "ipodlinux"] }
     ]
   },
@@ -323,29 +324,38 @@ export default {
       maker: "remigius-labs",
       categories: ["interfaces"],
       status: "beta",
-      version: null,
-      updated: null,
-      github: "remigius-labs/rockbox",
+      version: "0.1.0",
+      updated: "2026-10-28",
+      github: "remigius-labs/rpod",
       stars: 0,
       license: "GPL-2.0",
       basedOn: "rockbox",
-      blurb: "A modernized Rockbox for the iPod Classic with its own theme, built so you can see exactly what it changes from official Rockbox.",
+      blurb: "A modernized Rockbox for the iPod Classic with album covers while you browse, simpler menus and a gold theme of its own.",
       more: [
-        "Each RPod change is kept separate, on top of one fixed version of official Rockbox, so it’s easy to see exactly what differs. The download, theme and install steps live on the project’s main page."
+        "RPod shows each album with its cover when you open an artist, trims the main menus to six items each, and shows volume from 0 to 100. Its one theme, Hermit, sets gold icons over a painted landscape. Each change is kept separate, on top of one fixed version of official Rockbox, so it’s easy to see exactly what differs.",
+        "It was built and tested on a 7th gen Classic, and its maker says the download hasn’t been tried as a fresh install by anyone else, so back up first. Album covers need small pictures that a script makes on a Mac or Linux computer."
       ],
       features: [
-        "Custom theme for the Classic",
-        "Every change from official Rockbox kept separate"
+        "Album covers while browsing",
+        "Sleep timer, with an end-of-track option",
+        "Volume from 0 to 100 in even steps",
+        "Bookmarks shown as cards, with cover and time",
+        "The Hermit theme"
       ],
       devices: ["ipod-classic"],
       partial: [],
       requires: "Rockbox bootloader already installed",
       install: [
-        "Follow the download and theme steps on the RPod project page."
+        "If the iPod has never run Rockbox, install the Rockbox bootloader with Rockbox Utility first.",
+        "Back up your music and your `.rockbox` folder. The zip replaces its settings too.",
+        "Download the zip from the project’s releases.",
+        "Unzip it to the root of the iPod so `.rockbox` sits at the top, then eject properly before unplugging."
       ],
       files: [],
       links: [
-        { label: "Install", url: "https://github.com/remigius-labs/rpod", icon: "install" },
+        { label: "Download", url: "https://github.com/remigius-labs/rpod/releases", icon: "download" },
+        { label: "What changed", url: "https://github.com/remigius-labs/rpod/blob/HEAD/CHANGELOG.md", icon: "release" },
+        { label: "Project page", url: "https://github.com/remigius-labs/rpod", icon: "docs" },
         { label: "Source", url: "https://github.com/remigius-labs/rockbox", icon: "source" }
       ]
     },
@@ -365,7 +375,7 @@ export default {
       basedOn: "rockpod",
       blurb: "Rockbox reworked for the Classic and Video, and now the iPod 4G, Photo and first mini, with album covers and artist photos beside every list and a Now Playing screen colored by the track.",
       more: [
-        "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from how your music sounds, an Arcade of click-wheel games, and car, dock and USB DAC support. Several features are marked new or experimental.",
+        "PodBox builds on Rockbox and Rockpod and adds a lot: audiobook and podcast tracking, a Playback Report with listening stats, a Playlist Engine that builds playlists from how your music sounds, an Arcade of click-wheel games, and car, dock and USB DAC support. The December 2026 updates added a Videos shelf (H.264 and MPEG-4, on the Classic and Video) and a radio that plays your own library as stations. Several features are marked new or experimental.",
         "Since December 2026 it also runs on the iPod 4G with the greyscale screen, redrawn for 160 \u00d7 128 pixels in four greys. Two themes made for that screen come in its zip, Scrim 160 and iClassic 160; themes made for the color iPods don\u2019t fit. Covers are drawn in grey with a choice of dithering. The 4G\u2019s screen is slow to change, so moving things smear, which shows most in games. The iPod Photo and the first-generation mini have joined since, each with Scrim and iClassic themes drawn for its screen. The second-generation mini isn\u2019t supported.",
         "It has no Rockbox plugins: the viewers are built in and the games are its own. Artist pictures come from a `folder.jpg` in each artist\u2019s folder. CrateDigger can write these for you. The bundled themes are updated with each release."
       ],
@@ -374,6 +384,8 @@ export default {
         "Colors from the playing track, with the Scrim theme",
         "On the iPod 4G: four greys, with two themes made for its screen",
         "Audiobook and podcast resume",
+        "Plays videos on the Classic and Video",
+        "Your library as stations on a radio dial",
         "Playback Report with stats and badges",
         "Playlist Engine that builds playlists from how your music sounds",
         "Arcade of click-wheel games",
@@ -421,7 +433,7 @@ export default {
       basedOn: "podbox",
       blurb: "A carefully documented PodBox variant for the iPod Classic, with the Scrim theme and audiobooks that each remember their place. There’s no download: you build it yourself.",
       more: [
-        "RodBox combines Rockbox, PodBox and Rockpod with its own changes, and its maker writes up every step as a numbered checkpoint. The one called PB55, from 15 November 2026, was built, installed and checked on the developer\u2019s own iPod, and passes all 37 of the project\u2019s USB tests.",
+        "RodBox combines Rockbox, PodBox and Rockpod with its own changes, and its maker writes up every step as a numbered checkpoint. The one called PB55, from 15 November 2026, was built, installed and checked on the developer\u2019s own iPod, and passes all 37 of the project’s USB tests. Two later ones, PB56 and PB57, are experiments still being tried out, so PB55 is the one to go by.",
         "It was developed on a flash-modded iPod Classic 7th gen, and its maker promises nothing for other Classics, adapters, headsets or docks. There\u2019s no ready-made download: you build it from the source code yourself, which takes some programming know-how. The stable version lives on the `main` branch, and new work happens on `community`."
       ],
       features: [
@@ -445,8 +457,8 @@ export default {
       files: [],
       links: [
         { label: "Source", url: "https://github.com/RodrigoM09/RodBox", icon: "source" },
-        { label: "Build guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/BUILD.md", icon: "docs" },
-        { label: "Recovery guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/RECOVERY.md", icon: "docs" },
+        { label: "Build guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/docs/BUILD.md", icon: "docs" },
+        { label: "Recovery guide", url: "https://github.com/RodrigoM09/RodBox/blob/main/docs/RECOVERY.md", icon: "docs" },
         { label: "Checkpoints", url: "https://github.com/RodrigoM09/RodBox/tags", icon: "release" }
       ]
     },
@@ -459,7 +471,7 @@ export default {
       categories: ["players", "games"],
       status: "beta",
       version: null,
-      updated: "2026-12-07",
+      updated: "2026-12-11",
       github: "Zeyphers/spielbox",
       stars: 3,
       license: "GPL-2.0",
@@ -467,7 +479,7 @@ export default {
       blurb: "PodBox with a games carousel on the home screen: Undertale, DOOM, a block-building game, Rockbox’s classic games, emulators, a video player and an offline Wikipedia. Your music works as before.",
       more: [
         "Spielbox is a fork of PodBox, so everything PodBox does is still there: art beside every list, colors that follow the music, the Playlist Engine and the Playback Report. On top of that, Games on the home screen opens a cover-flow carousel. It has DOOM (bring your own WAD, or the free shareware one), PodCraft, a block-building game made for the click wheel, ten of Rockbox’s games, Parachute, and emulators for Game Boy and Game Boy Color, ZX Spectrum, Chip-8 and arcade Pac-Man. You supply the ROMs. A Video row plays MPEG files, and an offline Wikipedia reads packs you make on your computer from a Kiwix download.",
-        "Undertale runs at about 30 frames a second on a Classic, but you need your own copy (version 1.08), and putting it on the iPod needs a setup app that isn’t out yet. Super Mario 64 shows up in the list but doesn’t start until its build tool is released. Undertale, DOOM and PodCraft pause your music while they run.",
+        "Undertale runs at about 30 frames a second on a Classic, but you need your own copy (version 1.08), and the Spielbox Setup app, out since 11 December 2026, converts it and copies it over. Super Mario 64 shows up in the list but doesn’t start until its build tool is released. Undertale, DOOM and PodCraft pause your music while they run.",
         "Its maker has tested everything on a real iPod Classic. The iPod Video builds have only been run in a simulator so far, and Undertale on the Video needs the 60 or 80 GB model. The first release came out on 7 December 2026."
       ],
       features: [
@@ -483,15 +495,18 @@ export default {
       devices: ["ipod-classic"],
       partial: ["ipod-video"],
       devicesNote: "The iPod Video builds haven’t been tried on a real iPod yet, only in a simulator. Undertale on the Video needs the 60 or 80 GB model.",
-      requires: "Rockbox bootloader, and an iPod formatted for Windows (FAT32)",
+      requires: "An iPod formatted for Windows (FAT32)",
       install: [
-        "If the iPod doesn’t already run Rockbox, Rockpod or PodBox, install the Rockbox bootloader with Rockbox Utility, ticking only Bootloader. Installing Rockbox itself would replace Spielbox.",
-        "Download the zip for your model from the latest release.",
-        "Unzip it to the root of the iPod so `.rockbox` sits beside your music. To update, do the same; settings, the music database and saves are kept.",
-        "Add games: a WAD in `/DOOM`, ROMs in `/Games`, and `.mpg` videos in `/Video`.",
+        "Download the Spielbox Setup app for Mac, Windows or Linux from the latest release, and plug in the iPod.",
+        "Choose “Install or update Spielbox”. It copies Spielbox on, and adds the Rockbox bootloader if the iPod still runs Apple’s software.",
+        "Use the app’s other rows to add Undertale, DOOM files, ROMs, videos and Wikipedia.",
+        "Without the app: install the Rockbox bootloader with Rockbox Utility, ticking only Bootloader, then unzip the file for your model to the root of the iPod. Undertale still needs the app.",
         "Hold Menu and Select together for a second to leave any game."
       ],
       files: [
+        { label: "Setup app for Mac", file: "spielbox-setup-macos.zip" },
+        { label: "Setup app for Windows", file: "spielbox-setup-windows.exe" },
+        { label: "Setup app for Linux", file: "spielbox-setup-linux" },
         { label: "iPod Classic 6G / 7G", file: "spielbox-ipod6g.zip", device: "ipod-classic" },
         { label: "iPod Video 5G / 5.5G", file: "spielbox-ipodvideo.zip", device: "ipod-video" }
       ],
@@ -508,45 +523,51 @@ export default {
       maker: "ssarkisy",
       categories: ["players", "interfaces", "games"],
       status: "stable",
-      version: "2.0.1",
-      updated: "2026-11-18",
+      version: "3.1.0",
+      updated: "2026-12-26",
       github: "ssarkisy/RockWheel",
       stars: null,
       license: "GPL-2.0-or-later",
       basedOn: "rockbox",
       rockboxThemes: false,
-      blurb: "Rockbox rebuilt to feel like Apple\u2019s iPod on the Video and Photo, and you keep syncing with Finder or iTunes. Adds Cover Flow, lyrics that follow the song, dark themes and FLAC.",
+      blurb: "Rockbox rebuilt to feel like Apple’s iPod on the Video, Photo and Classic, and you keep syncing with Finder or iTunes. Adds Cover Flow, lyrics that follow the song, dark themes, FLAC and your synced videos.",
       more: [
-        "RockWheel keeps Rockbox\u2019s formats and EQ but swaps its interface for Apple-style menus and four themes of its own (Classic, Modern, Neo and Dieter, each with a dark version), so Rockbox themes don\u2019t apply. Music synced from Finder or iTunes and music you copy yourself share one library, and ratings and play counts for synced songs go back to your computer.",
-        "A free app for Mac and Windows installs it and keeps it up to date, and can send your plays to Last.fm. The iPod Video is the main target; the iPod Photo and color 4th gen are in beta. It needs a FAT32 iPod: converting a Mac-formatted one erases it. It doesn\u2019t play videos, but Apple\u2019s firmware stays on the iPod for that."
+        "RockWheel keeps Rockbox’s formats and EQ but swaps its interface for Apple-style menus and five themes of its own (Classic, Classic 5G, Modern, Neo and Dieter, each with a dark version), so Rockbox themes don’t apply. Music synced from Finder or iTunes and music you copy yourself share one library, and ratings and play counts for synced songs go back to your computer.",
+        "Version 3.1, from 26 December 2026, plays the movies, TV shows, music videos and video podcasts you sync, on the iPod Video and Classic. It remembers where you stopped. Videos need to be H.264 (Baseline) with AAC sound, up to 640 × 480; the advanced guide shows how to convert others. It also lets a computer play its sound through the iPod, tried only with a Mac so far. The 3.0 series added Smart Mixes, Listening History with yearly Highlights, smart playlists made on the iPod and a Control Center.",
+        "A free app for Mac, Windows and Linux installs it and keeps it up to date. On Mac and Windows it can also send your plays to Last.fm. The iPod Classic is in beta: its maker has tested one 120 GB model with a flash card, and not the 80 or 160 GB ones or an original hard drive. RockWheel needs a FAT32 iPod, and converting a Mac-formatted one erases it."
       ],
       features: [
         "Sync with Finder or iTunes, with ratings and play counts going back",
+        "Plays synced movies and TV shows (Video and Classic)",
         "Cover Flow across synced and copied albums",
-        "Live Lyrics, Up Next, Play Next and Play Last",
+        "Large Lyrics, Up Next, Play Next and Play Last",
+        "Smart Mixes, smart playlists and yearly listening Highlights",
         "Podcast speeds, audiobook resume and chapters",
-        "Four themes with dark versions, and Night Mode",
+        "Five themes with dark versions, and Night Mode",
         "Menus in more than forty languages",
-        "Installer app for Mac and Windows, with Last.fm scrobbling"
+        "Installer app for Mac, Windows and Linux"
       ],
-      devices: ["ipod-video"],
-      partial: ["ipod-photo"],
-      requires: "A FAT32-formatted iPod, and Apple\u2019s iPod software 1.3 (Video) or 1.2.1 (Photo)",
+      devices: ["ipod-video", "ipod-photo"],
+      partial: ["ipod-classic"],
+      devicesNote: "The iPod Classic is in beta. Videos play on the Video and Classic, not on the Photo.",
+      requires: "A FAT32-formatted iPod with Apple’s latest software for it: 1.3 on the Video, 1.2.1 on the Photo",
       install: [
         "Sync once to save your ratings and play counts, and back up anything you copied by hand.",
-        "Download the RockWheel app for Mac or Windows and choose Install. It backs up what it replaces, and keeps an existing Rockbox folder as `.rockbox-old-` plus the date.",
-        "On a Mac-formatted iPod, the app can convert it to FAT32 after you type `ERASE`. That erases the iPod.",
-        "When the app has ejected the iPod, unplug it, connect it again and Sync in Finder or iTunes. Don\u2019t choose Restore: it removes RockWheel.",
+        "Update Apple’s software in Finder or iTunes first. On a Classic this matters most: updating it later removes RockWheel’s bootloader.",
+        "Download the RockWheel app for Mac, Windows or Linux and choose Install. It keeps an existing Rockbox folder as `.rockbox-old-` plus the date.",
+        "On a Mac-formatted iPod, the Mac app can convert it to FAT32 after you type `ERASE`. That erases the iPod. For a Video or Photo on Windows, Restore it in iTunes first instead.",
+        "When the app has ejected the iPod, unplug it, connect it again and Sync in Finder or iTunes. Don’t choose Restore: it removes RockWheel.",
         "To update later, connect the iPod and choose Update in the app."
       ],
-      wayBack: "Apple\u2019s firmware stays on the iPod: slide Hold on while it starts to use it. To remove RockWheel for good, use the command in the advanced guide. Restoring in Finder or iTunes removes it too, but erases the iPod.",
+      wayBack: "Apple’s firmware stays on the iPod: slide Hold on while it starts to use it. To remove RockWheel for good, choose Remove RockWheel in the app; your music stays. On a Classic, do that before any Restore in Finder or iTunes. Restoring erases the iPod.",
       files: [
         { label: "Mac app (macOS 11 or later)", file: "RockWheel-mac.dmg" },
-        { label: "Windows app (10 or 11, 64-bit)", file: "RockWheel-windows-setup.exe" }
+        { label: "Windows app (10 or 11, 64-bit)", file: "RockWheel-windows-setup.exe" },
+        { label: "Linux app (64-bit)", file: "RockWheel-linux-x86_64.AppImage" }
       ],
       links: [
         { label: "Download", url: "https://github.com/ssarkisy/RockWheel/releases/latest", icon: "download" },
-        { label: "What\u2019s new in 2.0", url: "https://github.com/ssarkisy/RockWheel/releases/tag/v2.0.0", icon: "release" },
+        { label: "What’s new in 3.1", url: "https://github.com/ssarkisy/RockWheel/releases/tag/v3.1.0", icon: "release" },
         { label: "Advanced guide", url: "https://github.com/ssarkisy/RockWheel/blob/main/docs/advanced.md", icon: "docs" },
         { label: "Source", url: "https://github.com/ssarkisy/RockWheel", icon: "source" },
         { label: "Installer source", url: "https://github.com/ssarkisy/RockWheel-Installer", icon: "source" }
@@ -609,43 +630,46 @@ export default {
       family: "stock",
       categories: ["players", "audio"],
       status: "experimental",
-      version: null,
-      updated: null,
+      version: "0.5.5",
+      updated: "2026-12-14",
       github: "lgreitis/osos-lab",
       stars: 64,
       license: "GPL-3.0",
       suggestedBy: "u/No_Shock_2308",
-      blurb: "Apple\u2019s own iPod Classic firmware with new features patched in: a custom equalizer, Play Next and Play Last, album artists and no EU volume cap. It isn\u2019t a Rockbox fork or skin.",
+      blurb: "Apple’s own iPod Classic firmware with add-ons you choose: dark mode and themes, a custom equalizer, FLAC, Play Next, album artists, homebrew games and no EU volume cap. It isn’t a Rockbox fork or skin.",
       more: [
         "RepriseOS starts from Apple\u2019s 2.0.5 firmware and adds to it, so the menus, the database and syncing with Finder or iTunes stay as they were. A modified Rockbox bootloader starts it, and you can still pick Apple\u2019s firmware or Rockbox at power-on. Its makers say the same 2.0.5 file is used on every supported Classic, even one running older Apple firmware, so a 6th or 6.5th gen doesn\u2019t need the newer-firmware guide first.",
-        "It\u2019s experimental, and only works on iPods formatted for Windows (FAT32) for now. Dark mode is in progress, and tools for making games are planned."
+        "Since version 0.4 its features come as extensions, small add-ons you pick in the installer’s catalog or switch off again. It works on iPods formatted for Windows (FAT32) or for Mac (HFS+). It’s still experimental. A 0.6.0 beta came out on 29 December 2026; 0.5.5 is the current regular release."
       ],
       features: [
-        "Custom equalizer",
-        "Play Next and Play Last",
+        "Dark mode, accent colors and themes",
+        "Equalizer with a custom five-band preset",
+        "FLAC, Opus and Ogg Vorbis playback",
+        "Play Next, Play Last and Up Next",
         "Browse by album artist",
-        "Song info screen",
+        "Homebrew games and apps",
         "No EU volume limit",
-        "Boots Apple\u2019s firmware or Rockbox too"
+        "Boots Apple’s firmware or Rockbox too"
       ],
       devices: ["ipod-classic"],
       partial: [],
-      requires: "An iPod Classic formatted for Windows (FAT32), and a Mac, Windows or Linux computer for the installer",
+      requires: "An iPod Classic, and a Mac, Windows or Linux computer for the installer",
       install: [
         "Back up the iPod. Music and Apple\u2019s firmware are kept, but back up anyway.",
         "Download the RepriseOS installer for your computer and open it.",
         "Choose `iPod_38.2.0.5.ipsw` and follow the app\u2019s steps to put the iPod in DFU mode.",
-        "The installer downloads RepriseOS and sets it up for your iPod.",
+        "The installer downloads RepriseOS and sets it up for your iPod. Add more features later with Manage extensions.",
         "At power-on, hold nothing for RepriseOS, Menu for Apple\u2019s firmware, or Play/Pause for Rockbox if you installed it."
       ],
-      wayBack: "In disk mode, delete `osos-cfw.bin` and `cfw-loader.bin` from the iPod\u2019s root folder. Then restore it in DFU mode with Finder or iTunes (this erases it), or install the standard Rockbox bootloader with Rockbox Utility.",
+      wayBack: "Choose Uninstall RepriseOS in the installer. It puts Apple’s bootloader back and your music stays. To keep using Rockbox afterwards, install its standard bootloader with Rockbox Utility.",
       files: [
         { label: "iPod Classic 6G, 6.5G and 7G", file: "iPod_38.2.0.5.ipsw", device: "ipod-classic" }
       ],
       links: [
         { label: "Download", url: "https://repriseos.com/download/", icon: "download" },
+        { label: "Extensions", url: "https://repriseos.com/extensions/", icon: "info" },
         { label: "FAQ", url: "https://repriseos.com/faq/", icon: "docs" },
-        { label: "Installer source", url: "https://github.com/lgreitis/repriseos-installer", icon: "source" },
+        { label: "Installer source", url: "https://github.com/RepriseOS/installer", icon: "source" },
         { label: "Firmware source", url: "https://github.com/lgreitis/osos-lab", icon: "source" }
       ]
     },
@@ -653,46 +677,49 @@ export default {
     {
       id: "pixo-plus",
       menu: ["Music", "Podcasts", "Audiobooks", "Playing Queue"],
-      name: "Pixo OS 1.4.1 Plus",
+      name: "Pixo Plus",
       maker: "Rosselman",
       family: "stock",
       categories: ["players", "audio"],
       status: "beta",
-      version: "1.0.0",
-      updated: "2026-12-04",
+      version: "1.4.0",
+      updated: "2026-12-27",
       github: "Rosselman/ipod-mini-pixo-plus",
       stars: null,
       license: "MIT",
-      blurb: "Apple\u2019s last iPod mini firmware with 38 additions patched in: gapless playback, Play Next and a live queue, shelves for podcasts and audiobooks, and a battery percentage. For the 2nd-gen mini only.",
+      blurb: "Apple’s last iPod mini firmware with 47 additions patched in: gapless playback, an equalizer that doesn’t distort, Play Next, library search, lyrics and a clock screensaver. For the 2nd-gen mini, with the 1st gen now experimental.",
       more: [
-        "Pixo OS 1.4.1 Plus starts from Apple\u2019s own 1.4.1 firmware, so the menus and syncing with Finder or iTunes stay as they were. Nothing from Apple is in the download: you patch your own copy of the firmware, in a web page that runs on your computer, a small app or a Python script. It works on minis formatted for Mac or Windows, and on ones refitted with CompactFlash, SD or iFlash storage. It builds on sd-zhang\u2019s ipod-enhanced project.",
-        "It\u2019s for the 2nd-generation mini (2005) and doesn\u2019t run on the 1st. Both carry the model number A1051; the 2nd gen has its capacity engraved on the back and click-wheel labels in the color of its case.",
-        "1.0.0, from 4 December 2026, is the first public release. Its maker says every feature was checked on real hardware, and that the patched Apple file was confirmed on a mini. The separate \u201cFlash my iPod\u201d app has only been tried against a simulated iPod so far. The patcher apps aren\u2019t code-signed, so macOS and Windows may warn you before opening them."
+        "Pixo Plus, called Pixo OS 1.4.1 Plus until recently, starts from Apple’s own 1.4.1 firmware, so the menus and syncing with Finder or iTunes stay as they were. Nothing from Apple is in the download: you patch your own copy of the firmware, in a web page that runs on your computer, a small app or a Python script. It works on minis formatted for Mac or Windows, and on ones refitted with CompactFlash, SD or iFlash storage. It builds on sd-zhang’s ipod-enhanced project.",
+        "It’s tested on the 2nd-generation mini (2005). Support for the 1st generation (2004) is experimental: it has been checked in an emulator, and the maker is asking owners to report back. Both carry the model number A1051; the 2nd gen has its capacity engraved on the back and click-wheel labels in the color of its case. The patcher tells them apart by itself.",
+        "Version 1.4.0, from 27 December 2026, adds the screensaver, an equalizer with presets and a switch for the EU volume cap. The patcher apps aren’t code-signed, so macOS and Windows may warn you before opening them."
       ],
       features: [
         "Gapless playback for AAC, MP3 and Apple Lossless",
+        "Equalizer with nine presets that doesn’t distort",
         "Play Next, Play Last and a live Playing Queue",
+        "Search across artists, albums and songs",
+        "Embedded lyrics on Now Playing",
         "Podcasts and audiobooks on their own shelves, with chapters",
-        "Bass, treble, balance and a volume limit done in hardware",
-        "Battery percentage in the header",
-        "End-of-track sleep timer and a Pomodoro timer",
-        "Menus in Spanish as well as English"
+        "Clock screensaver and battery percentage",
+        "Menus in six languages"
       ],
       devices: [],
       partial: ["ipod-mini"],
-      devicesNote: "Only the 2nd-generation mini (2005). It doesn\u2019t run on the 1st generation.",
-      requires: "An iPod mini 2nd gen, Apple\u2019s `iPod_7.1.4.1.ipsw` file, and iTunes or Finder to install it",
+      devicesNote: "Tested on the 2nd-generation mini (2005). The 1st generation (2004) is experimental and has only been checked in an emulator.",
+      requires: "An iPod mini, Apple’s 1.4.1 firmware file for it, and iTunes or Finder to install it",
       install: [
         "Back up your music, and charge the iPod to at least half.",
-        "Download Apple\u2019s original `iPod_7.1.4.1.ipsw`. The project\u2019s README links to it on Apple\u2019s own servers.",
-        "Patch that file with the project\u2019s browser patcher, which runs on your own computer, or with its one-click app.",
+        "Download Apple’s original 1.4.1 file: `iPod_7.1.4.1.ipsw` for the 2nd gen, `iPod_3.1.4.1.ipsw` for the 1st gen, or `iPod_6.1.4.1.ipsw` for a 1st gen sold by HP. The project’s README links to them on Apple’s own servers.",
+        "Patch that file with the project’s browser patcher, which runs on your own computer, or with its one-click app.",
         "Connect the iPod and open iTunes, or Finder on a Mac. Hold Option (Mac) or Shift (Windows), click Update to keep your music, and choose the patched file.",
-        "Check that Settings \u203a About says `1.4.1 Plus`."
+        "Check that Settings › About says `1.4.1 Plus`."
       ],
-      wayBack: "Keep Apple\u2019s original `iPod_7.1.4.1.ipsw`. To go back, hold Option or Shift in iTunes or Finder, click Update or Restore, and choose it. Restore erases the iPod.",
+      wayBack: "Keep Apple’s original firmware file. To go back, hold Option or Shift in iTunes or Finder, click Update or Restore, and choose it. Restore erases the iPod.",
       files: [
-        { label: "The patch", file: "pixo141plus-v1.0.0.ipepatch" },
-        { label: "Apple\u2019s firmware, which you patch", file: "iPod_7.1.4.1.ipsw" }
+        { label: "The patch, 2nd gen", file: "pixo-plus-v1.4.0-mini2g.ipepatch" },
+        { label: "The patch, 1st gen (experimental)", file: "pixo-plus-v1.4.0-mini1g.ipepatch" },
+        { label: "Apple’s firmware for the 2nd gen, which you patch", file: "iPod_7.1.4.1.ipsw" },
+        { label: "Apple’s firmware for the 1st gen, which you patch", file: "iPod_3.1.4.1.ipsw" }
       ],
       links: [
         { label: "Download", url: "https://github.com/Rosselman/ipod-mini-pixo-plus/releases/latest", icon: "download" },
@@ -712,24 +739,26 @@ export default {
       basedOn: "repriseos",
       categories: ["players", "audio", "interfaces", "games"],
       status: "beta",
-      version: "1.76.0",
-      updated: null,
+      version: "1.81.0",
+      updated: "2026-12-23",
       github: "aurelian-th/ipod-things",
       stars: 4,
       license: "GPL-3.0",
-      blurb: "Apple\u2019s iPod Classic firmware with features you switch on as add-ons: FLAC playback (up to 24-bit/192 kHz), synced lyrics, dark mode and themes, drag-and-drop music without iTunes, wired car audio and a few games.",
+      blurb: "Apple’s iPod Classic firmware with features you switch on as add-ons: FLAC (up to 24-bit/192 kHz), Opus and more, listening stats, synced lyrics, dark mode and themes, drag-and-drop music without iTunes, wired car audio and a few games.",
       more: [
-        "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS, and uses their `/Revola/` folder layout for now.",
-        "The project counts 26 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (for car stereos, over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, 2048 and Dice go in `/Revola/Games/` and `/Revola/Apps/`.",
+        "RevisionOS keeps Apple\u2019s 2.0.5 firmware on the iPod and loads features as `.rvx` extensions, which you turn on or off under Settings > Utilities > Extensions. Its makers say extensions that are off aren\u2019t loaded and use no memory. It builds on the RevolaOS core and RepriseOS.",
+        "The project counts 39 extensions, among them Folder Sync (copy music into `/Music/` and the iPod builds its own library), Car Audio (for car stereos, over USB), Night Shift, Album Artists, a playback queue, equalizer, crossfeed and compressor. Native `.eapp` games and apps such as Doodle Jump, Plants vs. Zombies, 2048 and Dice go in `/Revision/Games/` and `/Revision/Apps/`.",
         "It only works on iPods formatted for Windows (FAT32), not Mac-formatted ones. On a 6th gen (80 GB or thick 160 GB) the remote and headset microphone still don\u2019t work, because that board lacks the chip for them. The repository doesn\u2019t include Apple\u2019s firmware: you supply your own `iPod_38.2.0.5.ipsw`. Most extensions are marked beta."
       ],
       features: [
-        "Native FLAC up to 24-bit/192 kHz",
+        "Native FLAC up to 24-bit/192 kHz, plus Opus, Ogg Vorbis and WavPack",
+        "Listening Stats with a year in review and Last.fm logs",
         "Synced and embedded lyrics",
         "Dark mode, accent colours and themes",
         "Drag-and-drop music sync without iTunes",
         "Wired USB car audio",
-        "Boots Apple\u2019s firmware or Rockbox too"
+        "Games such as Doodle Jump, Plants vs. Zombies and 2048",
+        "Boots Apple’s firmware or Rockbox too"
       ],
       devices: ["ipod-classic"],
       partial: [],
@@ -739,9 +768,9 @@ export default {
         "Open Revision Manager on your Mac, Windows or Linux computer and choose your `iPod_38.2.0.5.ipsw`.",
         "Pick the extensions, games and apps to bundle, or start with the recommended set.",
         "Put the iPod in DFU mode (Hold off, then hold Menu and Select for about 12 seconds until the screen goes black) and follow the app\u2019s steps. It backs up the iPod\u2019s NOR flash first.",
-        "Eject, restart, and turn features on under Settings > Extensions. Coming from RepriseOS or RevolaOS, use Revision Manager\u2019s Migrate instead."
+        "Eject, restart, and turn features on under Settings > Utilities > Extensions. Coming from RepriseOS or RevolaOS, use Revision Manager\u2019s Migrate instead."
       ],
-      wayBack: "Apple\u2019s firmware stays on the iPod: hold Menu at power-on to start it, Previous to start RevisionOS with every extension off, or Play/Pause for Rockbox if it\u2019s installed. A crashing extension is turned off on the next start, and you can delete its `.rvx` file from `/Revola/Extensions/`.",
+      wayBack: "Apple\u2019s firmware stays on the iPod: hold Menu at power-on to start it, Previous to start RevisionOS with every extension off, or Play/Pause for Rockbox if it\u2019s installed. A crashing extension is turned off on the next start, and you can delete its `.rvx` file from `/Revision/Extensions/`.",
       files: [
         { label: "iPod Classic 6G, 6.5G and 7G", file: "iPod_38.2.0.5.ipsw", device: "ipod-classic" }
       ],
@@ -1456,8 +1485,8 @@ export default {
       name: "Helikon OS",
       maker: "deandromi",
       url: "https://github.com/deandromi/Helikon-OS",
-      blurb: "A new bootloader and firmware for the iPod Classic 6G and 7G, written from scratch rather than forked from Rockbox.",
-      more: "It aims to work on Mac-formatted iPods directly, with no reformatting for Windows, and to beat Rockbox on battery life and memory use there. Also planned: Rockbox theme support, protection against file corruption, and a desktop app for tagging, scrobbling and installs. An early alpha with the bootloader and Mac-format support comes first. It’s open source (GPL-2.0), with no release yet."
+      blurb: "A bootloader and firmware for the iPod Classic 6G and 7G, written from scratch. Its maker stopped work on it on 14 December 2026.",
+      more: "Only early alpha versions came out. The maker, deandromi, now points to a newer project of theirs, DenPod, which is also for the Classic and works on Mac-formatted iPods."
     },
     {
       id: "sprout-pi",

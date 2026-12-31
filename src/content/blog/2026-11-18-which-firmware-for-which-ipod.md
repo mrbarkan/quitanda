@@ -25,14 +25,14 @@ From Rockbox you can move to a fork by unzipping it over the top, with no reform
 
 Two newer projects for the iPod Video install their own way instead of over Rockbox, and replace its interface with one modeled on Apple's:
 
-- **[RockWheel](/firmware/rockwheel/)** if you want to keep syncing with Finder or iTunes. A Mac and Windows app installs and updates it, and it adds Cover Flow, lyrics and dark themes. The iPod Photo is in beta.
+- **[RockWheel](/firmware/rockwheel/)** if you want to keep syncing with Finder or iTunes. A Mac, Windows and Linux app installs and updates it, and it adds Cover Flow, lyrics and dark themes. It runs on the iPod Photo too, and on the Classic in beta.
 - **[ProkBox5g](/firmware/prokbox5g/)** if you'd rather drag music on and off with no sync app. It also plays audiobooks and converted video. It's an early pre-release, tested on one modded iPod so far.
 
 ## iPod 3rd gen, 4th gen, Photo, mini, nano 1st and 2nd gen
 
-[Rockbox](/firmware/rockbox/) is the one to install. It supports all of these, and it's stable. On the iPod Photo, [RockWheel](/firmware/rockwheel/) is a newer option in beta.
+[Rockbox](/firmware/rockbox/) is the one to install. It supports all of these, and it's stable. On the iPod Photo, [RockWheel](/firmware/rockwheel/) is a newer option.
 
-If you'd rather keep Apple's own software on a 2nd-gen mini, [Pixo OS 1.4.1 Plus](/firmware/pixo-plus/) patches it with gapless playback, Play Next and more. It's new, and for that one model.
+If you'd rather keep Apple's own software on a 2nd-gen mini, [Pixo Plus](/firmware/pixo-plus/) patches it with gapless playback, Play Next and more. It's new, and support for the 1st-gen mini is experimental.
 
 [iPodLinux](/firmware/ipodlinux/) also ran on several of them, but it's no longer developed. It's listed for collectors.
 
