@@ -88,6 +88,7 @@ export default {
   latest: {
     date: "2026-12-31",
     lines: [
+      { label: "Added firmware", ids: ["denpod"] },
       { label: "Updated firmware", ids: ["rockwheel", "podbox", "revisionos", "repriseos", "pixo-plus", "spielbox", "rpod"] },
       { label: "Added firmware", ids: ["spielbox", "pixo-plus", "spun", "revisionos"] },
       { label: "Added firmware", ids: ["repriseos", "classic-6g-newer-firmware"] },
@@ -780,6 +781,57 @@ export default {
         { label: "Recovery and boot keys", url: "https://github.com/aurelian-th/ipod-things/blob/main/docs/recovery.md", icon: "docs" },
         { label: "Releases", url: "https://github.com/aurelian-th/ipod-things/releases", icon: "release" },
         { label: "Source", url: "https://github.com/aurelian-th/ipod-things", icon: "source" }
+      ]
+    },
+
+    {
+      id: "denpod",
+      menu: ["Music", "Podcasts", "Audiobooks", "Games"],
+      name: "DenPod",
+      maker: "deandromi",
+      family: "scratch",
+      categories: ["players", "interfaces", "games"],
+      status: "beta",
+      version: "0.2.0",
+      updated: "2026-12-26",
+      github: "deandromi/DenPod",
+      stars: null,
+      license: "GPL-2.0",
+      blurb: "A brand new system for the iPod Classic, written from scratch with its own look and a Mac app to match. It’s built around albums and artists, and runs on a Mac-formatted iPod. You need a Mac to use it.",
+      more: [
+        "DenPod isn’t a Rockbox fork or a patch on Apple’s firmware. It comes from the maker of Helikon OS, who stopped that project in December 2026 to work on this one. It plays FLAC, Apple Lossless, WAV, AIFF, MP3 and AAC without gaps, along with podcasts and audiobooks. Version 0.2, from 26 December 2026, adds lyrics beside a spinning turntable, songs that sound alike and several ways to listen without distractions.",
+        "Music goes on through the DenPod app, not by dragging files or syncing with Finder. The app also installs updates, edits playlists and follows podcasts. There’s no Windows version.",
+        "It’s young: the first release came out on 14 December 2026. Installing it erases the iPod. The project says its latest setup steps still need a full run on a real iPod, and that Classics can have battery and storage quirks, so back up first."
+      ],
+      features: [
+        "Its own interface, with albums and artists up front",
+        "Gapless FLAC, Apple Lossless, WAV, AIFF, MP3 and AAC",
+        "Timed lyrics you can scroll to jump around a song",
+        "Find Similar and a Mood Compass, worked out offline",
+        "Ten-band equalizer and ReplayGain",
+        "Podcasts and audiobooks",
+        "Sudoku, 2048, Chess and two music games",
+        "Mac app for music, podcasts and updates"
+      ],
+      devices: ["ipod-classic"],
+      partial: [],
+      requires: "A Mac with macOS 26 or later, and a real 30-pin USB cable",
+      install: [
+        "Back up everything on the iPod. Installing DenPod erases it.",
+        "Download `DenPod-macOS.dmg` from the latest release and copy DenPod to Applications. The app isn’t signed with Apple, so macOS may block it; the project’s README has the command that allows it.",
+        "Open DenPod and choose Set up my iPod. Check that it has picked the right disk, and choose the verified backup.",
+        "Keep the iPod connected and follow the app’s steps to put it in DFU mode.",
+        "Add music with the DenPod app. Don’t drag songs over in Finder."
+      ],
+      wayBack: "The project doesn’t describe a way to remove DenPod yet, and Apple’s firmware isn’t kept beside it. Ask on the project’s Issues page before you install if you may want to go back, and keep the backup the app makes.",
+      files: [
+        { label: "Mac app, with the firmware inside", file: "DenPod-macOS.dmg", device: "ipod-classic" }
+      ],
+      links: [
+        { label: "Download", url: "https://github.com/deandromi/DenPod/releases/latest", icon: "download" },
+        { label: "Install guide", url: "https://github.com/deandromi/DenPod#installation", icon: "install" },
+        { label: "Issues", url: "https://github.com/deandromi/DenPod/issues", icon: "info" },
+        { label: "Source", url: "https://github.com/deandromi/DenPod", icon: "source" }
       ]
     },
 
@@ -1480,14 +1532,6 @@ export default {
 
   /* Projects that cannot be installed yet. Move one into `firmwares` when it ships. */
   watchlist: [
-    {
-      id: "helikon-os",
-      name: "Helikon OS",
-      maker: "deandromi",
-      url: "https://github.com/deandromi/Helikon-OS",
-      blurb: "A bootloader and firmware for the iPod Classic 6G and 7G, written from scratch. Its maker stopped work on it on 14 December 2026.",
-      more: "Only early alpha versions came out. The maker, deandromi, now points to a newer project of theirs, DenPod, which is also for the Classic and works on Mac-formatted iPods."
-    },
     {
       id: "sprout-pi",
       kind: "mod",
