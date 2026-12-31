@@ -87,7 +87,7 @@ export default [
     ],
   },
   {
-    fw: "rockwheel", on: ["ipod-video"], from: ["the RockWheel project", "https://github.com/ssarkisy/RockWheel"],
+    fw: "rockwheel", on: ["ipod-video", "ipod-classic"], from: ["the RockWheel project", "https://github.com/ssarkisy/RockWheel"],
     shots: [
       ["/screenshots/rockwheel/1.png", "Main menu"],
       ["/screenshots/rockwheel/3.png", "Now Playing"],
@@ -95,6 +95,9 @@ export default [
       ["/screenshots/rockwheel/4.png", "Live Lyrics"],
       ["/screenshots/rockwheel/5.png", "Now Playing, Dieter theme"],
       ["/screenshots/rockwheel/6.png", "Albums, Classic dark theme"],
+      ["/screenshots/rockwheel/9.png", "Control Center"],
+      ["/screenshots/rockwheel/7.png", "Videos"],
+      ["/screenshots/rockwheel/8.png", "Movies"],
     ],
   },
   {
