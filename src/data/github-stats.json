@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "repos": {
     "rockpod": {
       "stars": 300,
@@ -12,7 +12,8 @@
     },
     "rpod": {
       "stars": 0,
-      "updated": "2026-10-28"
+      "updated": "2026-10-28",
+      "version": "0.1.0"
     },
     "podbox": {
       "stars": 163,
@@ -27,7 +28,7 @@
       "updated": "2026-05-19"
     },
     "iopenpod": {
-      "stars": 615,
+      "stars": 619,
       "updated": "2026-11-16",
       "version": "2.1.4"
     },
@@ -42,7 +43,7 @@
       "version": "2.4.0"
     },
     "rockwheel": {
-      "stars": 157,
+      "stars": 160,
       "updated": "2026-12-26",
       "version": "3.1.0"
     },
@@ -51,11 +52,11 @@
       "updated": "2026-12-02"
     },
     "clickwheel-games": {
-      "stars": 1099,
+      "stars": 1100,
       "updated": "2025-10-03"
     },
     "repriseos": {
-      "stars": 173,
+      "stars": 176,
       "updated": "2026-12-14",
       "version": "0.5.5"
     },
@@ -65,7 +66,7 @@
       "version": "2.0"
     },
     "revisionos": {
-      "stars": 165,
+      "stars": 166,
       "updated": "2026-12-23"
     },
     "spielbox": {
@@ -76,14 +77,19 @@
       "stars": 15,
       "updated": "2026-12-27",
       "version": "1.4.0"
+    },
+    "rainbos-4g": {
+      "stars": 7,
+      "updated": "2026-12-09",
+      "version": "0.5.0"
+    },
+    "denpod": {
+      "stars": 4,
+      "updated": "2026-12-26",
+      "version": "0.2.0"
     }
   },
   "changes": [
-    {
-      "id": "rockwheel",
-      "version": "2.2.0",
-      "date": "2026-12-01"
-    },
     {
       "id": "rockwheel",
       "version": "2.2.1",
