@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — DINDIN</title>
+<style>
+  :root {
+    --bg: #f2f1ec;
+    --panel: #ffffff;
+    --ink: #1c1c1a;
+    --muted: #6a6862;
+    --rule: #d9d7cf;
+    --lcd-bg: #2a2c25;
+    --lcd-ink: #cfe0a8;
+    --accent: #8a7a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16160f;
+      --panel: #1e1e18;
+      --ink: #e8e6dd;
+      --muted: #9d9a90;
+      --rule: #35342c;
+      --accent: #cbb85e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16160f;
+    --panel: #1e1e18;
+    --ink: #e8e6dd;
+    --muted: #9d9a90;
+    --rule: #35342c;
+    --accent: #cbb85e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 4rem;
+  }
+  header.card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .lcd {
+    background: var(--lcd-bg);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--lcd-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.5rem;
+    letter-spacing: 0.22em;
+    text-align: center;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  header.card p {
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 2.5rem 0 0.5rem;
+  }
+  h2 {
+    font-size: 1.1rem;
+    margin: 2rem 0 0.5rem;
+    color: var(--accent);
+  }
+  h1:first-of-type { margin-top: 0; }
+  p, ul { margin: 0.75rem 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.35rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    word-break: break-all;
+  }
+  a { color: var(--accent); }
+  .updated {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 3rem 0 2rem;
+  }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="card">
+    <div class="lcd">DIN DIN</div>
+    <p>Conversor de moedas · <a href="mailto:opa@mrbarkan.com">opa@mrbarkan.com</a></p>
+  </header>
+
+  <h1>Política de Privacidade — DINDIN</h1>
+  <p class="updated"><strong>Última atualização:</strong> 1º de janeiro de 2027</p>
+
+  <p>O DINDIN é uma calculadora conversora de moedas. Ele foi feito para funcionar
+  sem cadastro, sem login e sem coletar dados pessoais.</p>
+
+  <h2>Dados que o app coleta</h2>
+  <p><strong>Nenhum.</strong> O DINDIN não coleta, não armazena em servidores e não
+  compartilha qualquer dado pessoal. O app não tem contas de usuário, não usa
+  serviços de análise (analytics), não exibe anúncios e não possui rastreadores.</p>
+
+  <h2>Dados guardados no seu aparelho</h2>
+  <p>As suas preferências ficam apenas no próprio aparelho, no armazenamento privado
+  do aplicativo, e são apagadas quando você desinstala o app:</p>
+  <ul>
+    <li>moedas de origem e destino escolhidas;</li>
+    <li>as moedas atribuídas às teclas rápidas;</li>
+    <li>idioma da interface;</li>
+    <li>tarifa/spread configurado e a taxa manual, quando você define uma;</li>
+    <li>a última cotação recebida e a data dessa consulta (para o app funcionar sem internet);</li>
+    <li>o histórico das últimas 20 conversões confirmadas (“fita”), que você pode apagar
+      a qualquer momento pelo botão LIMPAR.</li>
+  </ul>
+  <p>O app não envia esses dados a ninguém e não os inclui no backup em nuvem do Android.</p>
+
+  <h2>Acesso à internet</h2>
+  <p>Para atualizar as cotações, o app consulta serviços públicos de câmbio:</p>
+  <ul>
+    <li><code>open.er-api.com</code> — cotações de referência;</li>
+    <li><code>api.frankfurter.dev</code> — cotações de referência (alternativa);</li>
+    <li><code>api.bluelytics.com.ar</code> — cotação do dólar paralelo argentino.</li>
+  </ul>
+  <p>Essas consultas pedem apenas a tabela de cotações. Nenhuma informação sua, do
+  aparelho ou dos seus cálculos é enviada. Como em qualquer acesso à internet, o
+  serviço consultado recebe o endereço IP da conexão, que é tratado conforme a
+  política de privacidade de cada um desses serviços.</p>
+
+  <h2>Permissões</h2>
+  <p>O app pede uma única permissão: acesso à internet, usada exclusivamente para
+  buscar as cotações descritas acima.</p>
+
+  <h2>Crianças</h2>
+  <p>O app não é direcionado a crianças e não coleta dados de nenhuma faixa etária.</p>
+
+  <h2>Alterações</h2>
+  <p>Se esta política mudar, a nova versão será publicada nesta mesma página, com a
+  data de atualização revista.</p>
+
+  <h2>Contato</h2>
+  <p>Dúvidas sobre privacidade: <a href="mailto:opa@mrbarkan.com"><strong>opa@mrbarkan.com</strong></a></p>
+
+  <hr>
+
+  <h1>Privacy Policy — DINDIN</h1>
+  <p class="updated"><strong>Last updated:</strong> 1 January 2027</p>
+
+  <p>DINDIN is a currency converter calculator. It works with no sign-up, no login
+  and no personal data collection.</p>
+
+  <h2>Data collected</h2>
+  <p><strong>None.</strong> DINDIN does not collect, store on servers or share any
+  personal data. There are no user accounts, no analytics, no ads and no trackers.</p>
+
+  <h2>Data kept on your device only</h2>
+  <p>Selected currencies, quick-key assignments, interface language, configured
+  fee/spread and manual rate, the last exchange rates received with their timestamp
+  (so the app works offline), and the last 20 confirmed conversions (the “tape”),
+  which you can clear at any time. The app sends this data to no one, keeps it out
+  of Android cloud backup, and it is removed when the app is uninstalled.</p>
+
+  <h2>Internet access</h2>
+  <p>To refresh rates, the app queries public exchange-rate services
+  (<code>open.er-api.com</code>, <code>api.frankfurter.dev</code>, <code>api.bluelytics.com.ar</code>). Only the rate table is
+  requested; no information about you, your device or your calculations is sent. As
+  with any internet request, the queried service receives the connection’s IP
+  address, handled under its own privacy policy.</p>
+
+  <h2>Permissions</h2>
+  <p>Internet access only, used solely to fetch exchange rates.</p>
+
+  <h2>Children</h2>
+  <p>The app is not directed at children and collects no data from any age group.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:opa@mrbarkan.com"><strong>opa@mrbarkan.com</strong></a></p>
+
+  <footer>
+    DINDIN · com.mrbarkan.dindin
+  </footer>
+
+</main>
+</body>
+</html>
